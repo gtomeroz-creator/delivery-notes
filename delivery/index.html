@@ -134,11 +134,8 @@ table.items th{background:#E4F0F2;color:#084B58}
         <button class="btn ghost" onclick="auth('up')">הרשמה</button>
       </div>
       <div class="hr"></div>
-      <div class="btnrow"><button class="btn ghost wide" onclick="sendCode()">כניסה בלי סיסמה: שלח קוד למייל</button></div>
-      <div id="codeBox" style="display:none;margin-top:10px">
-        <div class="f full"><label for="otp">הקוד שהגיע למייל</label><input id="otp" inputmode="numeric" autocomplete="one-time-code"></div>
-        <div class="btnrow"><button class="btn wide" onclick="verifyCode()">כניסה עם הקוד</button></div>
-      </div>
+      <div class="btnrow"><button class="btn ghost wide" onclick="sendLink()">כניסה בלי סיסמה: שלח קישור למייל</button></div>
+      <p id="linkMsg" class="hint" style="display:none"></p>
       <p class="hint">נשארים מחוברים במכשיר הזה עד שלוחצים "יציאה מהחשבון", ולא צריך סיסמה בכל פעם.</p>
       <p class="hint">הנתונים משותפים לכל המשתמשים במערכת. כל אחד רואה את כל התעודות.</p>
     </div>
@@ -351,18 +348,17 @@ function togglePass(){
   p.type=show?'text':'password';
   document.querySelector('.eye').textContent=show?'הסתר':'הצג';
 }
-async function sendCode(){
+async function sendLink(){
   const email=$('email').value.trim();
   if(!email){ toast('הזן אימייל',true); return; }
-  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+  const {error}=await sb.auth.signInWithOtp({
+    email,
+    options:{shouldCreateUser:true,emailRedirectTo:'https://gtomeroz-creator.github.io/delivery-notes/delivery/'}
+  });
   if(error){ toast('שליחה נכשלה: '+error.message,true); return; }
-  $('codeBox').style.display='block';
-  toast('קוד נשלח למייל');
-}
-async function verifyCode(){
-  const email=$('email').value.trim(), token=$('otp').value.trim();
-  const {error}=await sb.auth.verifyOtp({email,token,type:'email'});
-  if(error) toast('הקוד שגוי או פג תוקף',true);
+  $('linkMsg').style.display='block';
+  $('linkMsg').textContent='נשלח קישור לכניסה למייל. פתח אותו מהנייד, והאפליקציה תיכנס לבד.';
+  toast('הקישור נשלח למייל');
 }
 
 function startApp(){
