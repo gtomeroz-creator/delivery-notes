@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#084B58">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="תעודות משלוח">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>תעודת משלוח — תאגיד הרי נצרת</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -74,6 +78,10 @@ table.items-in td.n{width:28px;text-align:center;color:var(--ink-soft);font-weig
 .count{font-weight:700;color:var(--water-deep);margin:8px 0}
 .auth{max-width:420px;margin:30px auto;padding:0 14px}
 .kv{font-size:14px}
+.pwwrap{position:relative}
+.pwwrap input{padding-left:58px}
+.eye{position:absolute;left:4px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--water-deep);font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:8px}
+.hr{height:1px;background:var(--line);margin:14px 0}
 .part{font-weight:800;color:var(--water-deep);font-size:15px;margin:18px 2px 0}
 @media print{
   body *{visibility:hidden}
@@ -118,11 +126,20 @@ table.items th{background:#E4F0F2;color:#084B58}
   <div class="card"><h2>כניסה למערכת</h2>
     <div class="body">
       <div class="f full"><label for="email">אימייל</label><input id="email" type="email" autocomplete="email" inputmode="email"></div>
-      <div class="f full"><label for="pass">סיסמה (לפחות 6 תווים)</label><input id="pass" type="password" autocomplete="current-password"></div>
+      <div class="f full"><label for="pass">סיסמה (לפחות 6 תווים)</label>
+        <div class="pwwrap"><input id="pass" type="password" autocomplete="current-password"><button type="button" class="eye" onclick="togglePass()">הצג</button></div>
+      </div>
       <div class="btnrow">
         <button class="btn" onclick="auth('in')">כניסה</button>
         <button class="btn ghost" onclick="auth('up')">הרשמה</button>
       </div>
+      <div class="hr"></div>
+      <div class="btnrow"><button class="btn ghost wide" onclick="sendCode()">כניסה בלי סיסמה: שלח קוד למייל</button></div>
+      <div id="codeBox" style="display:none;margin-top:10px">
+        <div class="f full"><label for="otp">הקוד שהגיע למייל</label><input id="otp" inputmode="numeric" autocomplete="one-time-code"></div>
+        <div class="btnrow"><button class="btn wide" onclick="verifyCode()">כניסה עם הקוד</button></div>
+      </div>
+      <p class="hint">נשארים מחוברים במכשיר הזה עד שלוחצים "יציאה מהחשבון", ולא צריך סיסמה בכל פעם.</p>
       <p class="hint">הנתונים משותפים לכל המשתמשים במערכת. כל אחד רואה את כל התעודות.</p>
     </div>
   </div>
@@ -279,7 +296,8 @@ const SB_URL='https://mhwexhfckslofctoqikn.supabase.co';
 const SB_KEY='sb_publishable_SdtcM2_nsYxpwrqBcZIMFw_ysFPQHKd';
 const BUCKET='delivery-files';
 const DEF_MATERIALS=['בוצה','מי שפכים','סחף/חול','פסולת בניין','מים מותפלים','אחר'];
-const sb=window.supabase.createClient(SB_URL,SB_KEY);
+// persistSession: נשארים מחוברים במכשיר עד יציאה מפורשת
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 
 const $=id=>document.getElementById(id);
 const pad=(n,l=4)=>String(n).padStart(l,'0');
@@ -327,6 +345,25 @@ async function auth(mode){
   if(mode==='up' && !res.data.session) toast('נשלח מייל אישור. אשר אותו ואז היכנס.');
 }
 async function logout(){ await sb.auth.signOut(); }
+
+function togglePass(){
+  const p=$('pass'), show=p.type==='password';
+  p.type=show?'text':'password';
+  document.querySelector('.eye').textContent=show?'הסתר':'הצג';
+}
+async function sendCode(){
+  const email=$('email').value.trim();
+  if(!email){ toast('הזן אימייל',true); return; }
+  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+  if(error){ toast('שליחה נכשלה: '+error.message,true); return; }
+  $('codeBox').style.display='block';
+  toast('קוד נשלח למייל');
+}
+async function verifyCode(){
+  const email=$('email').value.trim(), token=$('otp').value.trim();
+  const {error}=await sb.auth.verifyOtp({email,token,type:'email'});
+  if(error) toast('הקוד שגוי או פג תוקף',true);
+}
 
 function startApp(){
   fillSettings();
@@ -696,6 +733,7 @@ function saveSettings(){
   saveS(); fillSettings(); toast('ההגדרות נשמרו');
 }
 
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 boot();
 </script>
 </body>
