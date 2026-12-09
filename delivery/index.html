@@ -82,6 +82,12 @@ table.items-in td.n{width:28px;text-align:center;color:var(--ink-soft);font-weig
 .pwwrap input{padding-left:58px}
 .eye{position:absolute;left:4px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--water-deep);font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:8px}
 .hr{height:1px;background:var(--line);margin:14px 0}
+.taglist{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--water-tint);color:var(--water-deep);border-radius:16px;padding:4px 6px 4px 12px;font-size:14px}
+.tag button{border:0;background:none;color:var(--danger);font-size:17px;cursor:pointer;padding:0 4px;line-height:1}
+.addrow{display:flex;gap:8px}
+.addrow input{flex:1}
+.addrow .btn{min-height:46px;white-space:nowrap}
 .part{font-weight:800;color:var(--water-deep);font-size:15px;margin:18px 2px 0}
 @media print{
   body *{visibility:hidden}
@@ -243,7 +249,19 @@ table.items th{background:#E4F0F2;color:#084B58}
       <div class="f"><label for="from">מתאריך</label><input type="date" id="from" onchange="renderExp()"></div>
       <div class="f"><label for="to">עד תאריך</label><input type="date" id="to" onchange="renderExp()"></div>
     </div>
+    <label>מתקן</label>
+    <div class="chips" id="facChips">
+      <button class="chip" data-x="all" onclick="setFac('all')">כל המתקנים</button>
+      <button class="chip" data-x="מט״ש רנ״י סוללים" onclick="setFac('מט״ש רנ״י סוללים')">רנ״י סוללים</button>
+      <button class="chip" data-x="מט״ש תל עדשים" onclick="setFac('מט״ש תל עדשים')">תל עדשים</button>
+    </div>
+    <div class="f full"><label for="sortBy">מיון</label>
+      <select id="sortBy" onchange="renderExp()">
+        <option value="fac">לפי מתקן, ואז לפי תאריך</option>
+        <option value="date">לפי תאריך בלבד</option>
+      </select></div>
     <div class="count" id="expCount">—</div>
+    <p class="hint" id="facCount"></p>
   </div></div>
   <div class="card"><h2>שליחה</h2><div class="body">
     <div class="btnrow"><button class="btn wide" onclick="exportBundle()">קובץ מרוכז עם כל התעודות והתמונות</button></div>
@@ -254,18 +272,42 @@ table.items th{background:#E4F0F2;color:#084B58}
 
 <!-- הגדרות -->
 <section class="view" id="v-set">
-  <div class="card"><h2>ברירות מחדל למכשיר</h2><div class="body">
+  <div class="card"><h2>הפרטים שלי (ממולאים אוטומטית בחלק ג׳)</h2><div class="body">
     <div class="row">
-      <div class="f"><label for="sDriver">שם הנהג</label><input id="sDriver"></div>
-      <div class="f"><label for="sCompany">שם החברה</label><input id="sCompany"></div>
-      <div class="f"><label for="sVehicle">מס׳ רכב</label><input id="sVehicle"></div>
+      <div class="f full req"><label for="opName">שם מלא</label><input id="opName"></div>
+      <div class="f"><label for="opId">טלפון / ת״ז</label><input id="opId" inputmode="tel"></div>
+      <div class="f"><label for="opRole">תפקיד</label><input id="opRole"></div>
     </div>
-    <p class="hint">מזהה המכשיר (חלק ממספר התעודה): <b id="sDeviceId" style="direction:ltr;display:inline-block">—</b></p>
-    <div class="f full" style="margin-top:10px"><label for="sMaterials">סוגי חומר לבחירה מהירה (שורה לכל סוג)</label>
-      <textarea id="sMaterials"></textarea></div>
-    <div class="btnrow"><button class="btn wide" onclick="saveSettings()">שמירה</button></div>
+    <div class="btnrow"><button class="btn wide" onclick="saveProfile()">שמירת הפרטים</button></div>
   </div></div>
-  <div class="card"><h2>חשבון</h2><div class="body">
+
+  <div class="card"><h2>רשימות קבועות (מוצעות בחלק ב׳)</h2><div class="body">
+    <p class="hint">הערכים נשמרים אוטומטית כשמשתמשים בהם בתעודה. כאן אפשר לראות ולהסיר פריטים.</p>
+    <label style="margin-top:10px">נהגים</label>
+    <div class="taglist" id="lst-driver"></div>
+    <div class="addrow"><input id="new-driver" placeholder="הוסף נהג"><button class="btn ghost" onclick="addLookup('driver','new-driver')">הוספה</button></div>
+
+    <label style="margin-top:10px">חברות נהג</label>
+    <div class="taglist" id="lst-company"></div>
+    <div class="addrow"><input id="new-company" placeholder="הוסף חברה"><button class="btn ghost" onclick="addLookup('company','new-company')">הוספה</button></div>
+
+    <label style="margin-top:10px">מספרי רכב</label>
+    <div class="taglist" id="lst-vehicle"></div>
+    <div class="addrow"><input id="new-vehicle" placeholder="הוסף רכב"><button class="btn ghost" onclick="addLookup('vehicle','new-vehicle')">הוספה</button></div>
+
+    <label style="margin-top:10px">מזמיני עבודה (מטעם מי בוצעה העבודה)</label>
+    <div class="taglist" id="lst-performed"></div>
+    <div class="addrow"><input id="new-performed" placeholder="הוסף מזמין"><button class="btn ghost" onclick="addLookup('performed_for','new-performed')">הוספה</button></div>
+  </div></div>
+
+  <div class="card"><h2>סוגי חומר</h2><div class="body">
+    <div class="f full"><label for="sMaterials">שורה לכל סוג חומר</label>
+      <textarea id="sMaterials"></textarea></div>
+    <div class="btnrow"><button class="btn wide" onclick="saveMaterials()">שמירת סוגי החומר</button></div>
+  </div></div>
+
+  <div class="card"><h2>מכשיר וחשבון</h2><div class="body">
+    <p class="hint">מזהה המכשיר (חלק ממספר התעודה): <b id="sDeviceId" style="direction:ltr;display:inline-block">—</b></p>
     <p class="kv" id="storeInfo">—</p>
     <div class="btnrow"><button class="btn danger" onclick="logout()">יציאה מהחשבון</button></div>
   </div></div>
@@ -292,7 +334,7 @@ table.items th{background:#E4F0F2;color:#084B58}
 const SB_URL='https://mhwexhfckslofctoqikn.supabase.co';
 const SB_KEY='sb_publishable_SdtcM2_nsYxpwrqBcZIMFw_ysFPQHKd';
 const BUCKET='delivery-files';
-const DEF_MATERIALS=['בוצה','מי שפכים','סחף/חול','פסולת בניין','מים מותפלים','אחר'];
+const DEF_MATERIALS=['בוצה','מי שפכים','שפכי תעשייה','סחף/חול','פסולת בניין','מים מותפלים','אחר'];
 // persistSession: נשארים מחוברים במכשיר עד יציאה מפורשת
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 
@@ -314,8 +356,14 @@ function toast(msg,bad){
 let S=JSON.parse(localStorage.getItem('dn_settings')||'{}');
 if(!S.deviceId) S.deviceId=pad(Math.floor(Math.random()*10000));
 if(!S.materials) S.materials=DEF_MATERIALS.slice();
+if(!S.materials.includes('שפכי תעשייה')) S.materials.push('שפכי תעשייה');
 function saveS(){ localStorage.setItem('dn_settings',JSON.stringify(S)); }
 saveS();
+
+/* ---------- מצב מפעיל ורשימות ---------- */
+let profile=null;
+let LK={driver:[],company:[],vehicle:[],performed_for:[]};
+let facFilter='all';
 
 /* ---------- כניסה ---------- */
 let started=false, all=[], photos=[];
@@ -363,10 +411,77 @@ async function sendLink(){
 
 function startApp(){
   fillSettings();
-  newForm();
   initPads();
+  newForm();
+  loadProfile();
   loadAll();
   go('new');
+}
+
+/* ---------- פרטי המפעיל ---------- */
+async function loadProfile(){
+  const {data:{user}}=await sb.auth.getUser();
+  if(!user) return;
+  const {data,error}=await sb.from('operator_profiles').select('*').eq('user_id',user.id).maybeSingle();
+  if(error){ toast('טעינת הפרטים נכשלה: '+error.message,true); return; }
+  profile=data||{user_id:user.id,full_name:'',id_or_phone:'',role:''};
+  fillProfile();
+  prefillSigner();
+}
+function fillProfile(){
+  $('opName').value=profile.full_name||'';
+  $('opId').value=profile.id_or_phone||'';
+  $('opRole').value=profile.role||'';
+}
+function prefillSigner(){
+  if(!profile) return;
+  if(!$('signerName').value) $('signerName').value=profile.full_name||'';
+  if(!$('signerId').value) $('signerId').value=profile.id_or_phone||'';
+  if(!$('signerRole').value) $('signerRole').value=profile.role||'';
+}
+async function saveProfile(){
+  const {data:{user}}=await sb.auth.getUser();
+  const full=$('opName').value.trim();
+  if(!full){ toast('חסר שם מלא',true); return; }
+  const row={user_id:user.id,full_name:full,id_or_phone:$('opId').value.trim(),role:$('opRole').value.trim(),updated_at:new Date().toISOString()};
+  const {error}=await sb.from('operator_profiles').upsert(row);
+  if(error){ toast('שמירה נכשלה: '+error.message,true); return; }
+  profile=row; prefillSigner(); toast('הפרטים נשמרו');
+}
+
+/* ---------- רשימות קבועות (נהגים, חברות, רכבים, מזמיני עבודה) ---------- */
+async function loadLookups(){
+  const {data,error}=await sb.from('lookups').select('id,kind,value').order('value');
+  if(error){ toast('טעינת הרשימות נכשלה: '+error.message,true); return; }
+  LK={driver:[],company:[],vehicle:[],performed_for:[]};
+  (data||[]).forEach(r=>{ if(LK[r.kind]) LK[r.kind].push(r); });
+  fillLists(); renderLists();
+}
+function fillLists(){
+  const f=(id,arr)=>{ $(id).innerHTML=arr.map(r=>`<option value="${esc(r.value)}">`).join(''); };
+  f('driverlist',LK.driver); f('companylist',LK.company);
+  f('vehiclelist',LK.vehicle); f('performedlist',LK.performed_for);
+}
+function renderLists(){
+  const box=(kind,elId)=>{
+    $(elId).innerHTML=LK[kind].map(r=>`<span class="tag">${esc(r.value)}<button type="button" onclick="removeLookup('${r.id}')" aria-label="הסרה">×</button></span>`).join('')
+      ||'<span class="hint">אין פריטים עדיין</span>';
+  };
+  box('driver','lst-driver'); box('company','lst-company');
+  box('vehicle','lst-vehicle'); box('performed_for','lst-performed');
+}
+async function addLookup(kind,inputId){
+  const v=$(inputId).value.trim();
+  if(!v){ toast('הקלד ערך להוספה',true); return; }
+  const {error}=await sb.from('lookups').upsert({kind,value:v},{onConflict:'kind,value',ignoreDuplicates:true});
+  if(error){ toast('הוספה נכשלה: '+error.message,true); return; }
+  $(inputId).value=''; await loadLookups();
+}
+async function removeLookup(id){
+  if(!confirm('להסיר את הפריט מהרשימה?')) return;
+  const {error}=await sb.from('lookups').delete().eq('id',id);
+  if(error){ toast('הסרה נכשלה: '+error.message,true); return; }
+  await loadLookups();
 }
 
 /* ---------- טעינת כל התעודות מהשרת ---------- */
@@ -375,6 +490,7 @@ async function loadAll(){
   if(error){ toast('טעינת נתונים נכשלה: '+error.message,true); return; }
   all=data||[];
   buildSuggest();
+  await loadLookups();
   renderHist();
   renderExp();
   $('storeInfo').textContent=all.length+' תעודות במערכת המשותפת';
@@ -382,10 +498,7 @@ async function loadAll(){
 function buildSuggest(){
   const uniq=k=>[...new Set(all.map(d=>d[k]).filter(Boolean))].sort();
   const fill=(id,vals)=>{ $(id).innerHTML=vals.map(v=>`<option value="${esc(v)}">`).join(''); };
-  fill('customerlist',uniq('customer')); fill('driverlist',uniq('driver'));
-  fill('companylist',uniq('driver_company')); fill('vehiclelist',uniq('vehicle'));
-  fill('performedlist',uniq('performed_for')); fill('sourcelist',uniq('pump_source'));
-  fill('signerlist',uniq('signer_name'));
+  fill('customerlist',uniq('customer')); fill('sourcelist',uniq('pump_source'));
 }
 
 /* ---------- טאבים ---------- */
@@ -402,14 +515,14 @@ function go(v){
 
 /* ---------- טופס ---------- */
 function newForm(){
-  // נשארים בין תעודה לתעודה: אתר, שם החברה, רכב, מטעם מי, מקור שאיבה, נהג
-  ['customer','phValue','notes','signerName','signerId','signerRole'].forEach(k=>$(k).value='');
+  // נשארים בין תעודה לתעודה: אתר, נהג, חברה, רכב, מזמין, מקור שאיבה. נשמרים רק במקרה שרוצים
+  ['customer','phValue','notes'].forEach(k=>$(k).value='');
   $('date').value=todayISO(); $('time').value=nowHM();
-  $('driver').value=S.driver||''; $('driverCompany').value=S.company||'';
-  $('vehicle').value=S.vehicle||'';
-  $('items').innerHTML=''; addRow(); addRow();
+  $('signerName').value=''; $('signerId').value=''; $('signerRole').value='';
+  $('items').innerHTML=''; addRow();
   photos=[]; renderThumbs();
   if(dPad) dPad.clear(); if(sPad) sPad.clear();
+  prefillSigner();
 }
 function addRow(m='',q='',t=''){
   const tr=document.createElement('tr');
@@ -548,6 +661,11 @@ async function saveDoc(){
       const blob=await (await fetch(photos[i])).blob();
       f.photo_paths.push(await upload(folder,'photo-'+(i+1)+'.jpg',blob));
     }
+    // שמירת הערכים החוזרים (נהג, חברה, רכב, מזמין) לרשימות הקבועות
+    const keep=[['driver',f.driver],['company',f.driver_company],['vehicle',f.vehicle],['performed_for',f.performed_for]]
+      .filter(([,v])=>v).map(([kind,value])=>({kind,value}));
+    if(keep.length) await sb.from('lookups').upsert(keep,{onConflict:'kind,value',ignoreDuplicates:true});
+
     const prefix=serialPrefix();
     let row=null;
     for(let a=0;a<5&&!row;a++){
@@ -660,14 +778,25 @@ function quick(k){
   $('from').value=z(f); $('to').value=z(t);
   renderExp();
 }
+function setFac(v){ facFilter=v; renderExp(); }
 function rangeRows(){
   const f=$('from').value||'0000-01-01', t=$('to').value||'9999-12-31';
-  return all.filter(d=>d.doc_date>=f&&d.doc_date<=t)
-    .sort((a,b)=>(a.doc_date+a.doc_time).localeCompare(b.doc_date+b.doc_time));
+  const byFac=$('sortBy').value==='fac';
+  return all.filter(d=>d.doc_date>=f&&d.doc_date<=t&&(facFilter==='all'||d.mtsh===facFilter))
+    .sort((a,b)=>{
+      if(byFac){ const c=(a.mtsh||'').localeCompare(b.mtsh||''); if(c) return c; }
+      return (a.doc_date+a.doc_time).localeCompare(b.doc_date+b.doc_time);
+    });
 }
 function renderExp(){
   const l=rangeRows();
+  document.querySelectorAll('#facChips .chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.x===facFilter)));
+  const per=['מט״ש רנ״י סוללים','מט״ש תל עדשים'].map(m=>{
+    const n=all.filter(d=>d.doc_date>=($('from').value||'0000')&&d.doc_date<=($('to').value||'9999')&&d.mtsh===m).length;
+    return m+': '+n;
+  }).join(' · ');
   $('expCount').textContent=l.length?l.length+' תעודות · סה״כ '+(Math.round(l.reduce((s,d)=>s+sumQty(d),0)*100)/100)+' מ״ק':'אין תעודות בתקופה שנבחרה';
+  $('facCount').textContent=per;
 }
 async function dataUrl(path){
   if(!path) return '';
@@ -717,16 +846,14 @@ function shareFile(name,content,type){
 
 /* ---------- הגדרות ---------- */
 function fillSettings(){
-  $('sDriver').value=S.driver||''; $('sCompany').value=S.company||''; $('sVehicle').value=S.vehicle||'';
   $('sMaterials').value=S.materials.join('\n');
   $('sDeviceId').textContent=S.deviceId;
   $('matlist').innerHTML=S.materials.map(x=>`<option value="${esc(x)}">`).join('');
 }
-function saveSettings(){
-  S.driver=$('sDriver').value.trim(); S.company=$('sCompany').value.trim(); S.vehicle=$('sVehicle').value.trim();
+function saveMaterials(){
   S.materials=$('sMaterials').value.split('\n').map(s=>s.trim()).filter(Boolean);
   if(!S.materials.length) S.materials=DEF_MATERIALS.slice();
-  saveS(); fillSettings(); toast('ההגדרות נשמרו');
+  saveS(); fillSettings(); toast('סוגי החומר נשמרו');
 }
 
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
