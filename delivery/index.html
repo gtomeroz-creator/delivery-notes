@@ -4,153 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#084B58">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>תעודת משלוח — תאגיד הרי נצרת</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
-  --ink:#0E2129;
-  --ink-soft:#4A6068;
-  --line:#D3DDE0;
-  --line-soft:#E8EEEF;
-  --paper:#FFFFFF;
-  --bg:#F1F5F6;
-  --water:#0B6E7F;
-  --water-deep:#084B58;
-  --water-tint:#E4F0F2;
-  --amber:#B77B00;
-  --danger:#A62B22;
-  --ok:#1F7A4D;
-  --r:10px;
-}
+:root{--ink:#0E2129;--ink-soft:#4A6068;--line:#D3DDE0;--paper:#fff;--bg:#F1F5F6;--water:#0B6E7F;--water-deep:#084B58;--water-tint:#E4F0F2;--danger:#A62B22;--r:10px}
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{
-  background:var(--bg);
-  color:var(--ink);
-  font-family:'Assistant',-apple-system,'Segoe UI',Arial,sans-serif;
-  font-size:16px;line-height:1.5;
-  -webkit-text-size-adjust:100%;
-  padding-bottom:env(safe-area-inset-bottom);
-}
-.wrap{max-width:760px;margin:0 auto;padding:0 12px 120px}
-
-/* ---------- masthead ---------- */
-header.mast{
-  background:var(--water-deep);
-  color:#fff;
-  padding:calc(env(safe-area-inset-top) + 14px) 14px 12px;
-  border-bottom:3px solid var(--water);
-}
-.mast-in{max-width:760px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
-.brand{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:25px;line-height:1.1;letter-spacing:-.01em}
-.brand small{display:block;font-family:'Assistant',sans-serif;font-weight:400;font-size:12.5px;opacity:.78;letter-spacing:.02em;margin-top:3px}
-.doctype{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:16px;text-align:left;opacity:.95;white-space:nowrap}
-
-/* ---------- tabs ---------- */
-nav.tabs{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line);display:flex;overflow-x:auto}
-nav.tabs button{
-  flex:1 0 auto;min-width:25%;background:none;border:0;border-bottom:3px solid transparent;
-  padding:12px 10px;font:inherit;font-weight:600;color:var(--ink-soft);cursor:pointer;white-space:nowrap
-}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.5;padding-bottom:90px}
+.wrap{max-width:760px;margin:0 auto;padding:0 12px}
+header.mast{background:var(--water-deep);color:#fff;padding:14px;border-bottom:3px solid var(--water)}
+.mast-in{max-width:760px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.brand{font-weight:800;font-size:22px}
+.brand small{display:block;font-weight:400;font-size:12.5px;opacity:.8}
+.doctype{font-weight:700}
+nav.tabs{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line);display:flex;overflow-x:auto}
+nav.tabs button{flex:1 0 auto;background:none;border:0;border-bottom:3px solid transparent;padding:12px 10px;font:inherit;font-weight:600;color:var(--ink-soft);cursor:pointer;white-space:nowrap}
 nav.tabs button[aria-selected="true"]{color:var(--water-deep);border-bottom-color:var(--water)}
-
-/* ---------- cards & fields ---------- */
-section.view{display:none}
-section.view.on{display:block}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);margin:12px 0;overflow:hidden}
-.card > h2{
-  margin:0;padding:11px 14px;font-size:14.5px;font-weight:700;color:var(--water-deep);
-  background:var(--water-tint);border-bottom:1px solid var(--line)
-}
-.card .body{padding:12px 14px}
+.view{display:none}.view.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:12px 0;overflow:hidden}
+.card>h2{margin:0;padding:11px 14px;font-size:14.5px;color:var(--water-deep);background:var(--water-tint);border-bottom:1px solid var(--line)}
+.body{padding:12px 14px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .f{flex:1 1 46%;min-width:140px;margin-bottom:11px}
 .f.full{flex:1 1 100%}
 label{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:4px}
-input,select,textarea{
-  width:100%;padding:11px 10px;font:inherit;font-size:16px;color:var(--ink);
-  background:#fff;border:1px solid var(--line);border-radius:8px;min-height:46px
-}
-textarea{min-height:72px;resize:vertical}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(11,110,127,.35);outline-offset:1px;border-color:var(--water)}
+input,select,textarea{width:100%;padding:11px 10px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;min-height:46px}
+textarea{min-height:70px}
 .req label::after{content:" *";color:var(--danger)}
-.hint{font-size:12.5px;color:var(--ink-soft);margin:2px 0 0}
-
-/* ---------- serial ---------- */
-.serial{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#fff}
-.serial .num{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:30px;color:var(--water-deep);direction:ltr;letter-spacing:.5px}
+.hint{font-size:12.5px;color:var(--ink-soft);margin:4px 0 0}
+.serial{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .serial .lbl{font-size:13px;color:var(--ink-soft);font-weight:600}
-
-/* ---------- items table ---------- */
-.items{width:100%;border-collapse:collapse}
-.items th{font-size:12.5px;color:var(--ink-soft);font-weight:700;padding:6px 4px;text-align:right;border-bottom:1px solid var(--line)}
-.items td{padding:5px 3px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
-.items input,.items select{padding:9px 7px;font-size:15px;min-height:42px}
-.items td.n{width:30px;text-align:center;color:var(--ink-soft);font-weight:700;font-size:14px}
-.items td.x{width:38px}
-.iconbtn{width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:8px;color:var(--danger);font-size:18px;line-height:1;cursor:pointer}
-
-/* ---------- buttons ---------- */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  padding:13px 16px;min-height:48px;border-radius:9px;border:1px solid var(--water-deep);
-  background:var(--water-deep);color:#fff;font:inherit;font-weight:700;cursor:pointer
-}
+.serial .num{font-weight:800;font-size:16px;color:var(--water-deep)}
+table.items-in{width:100%;border-collapse:collapse}
+table.items-in th{font-size:12.5px;color:var(--ink-soft);padding:6px 4px;text-align:right;border-bottom:1px solid var(--line)}
+table.items-in td{padding:5px 3px;border-bottom:1px solid #E8EEEF}
+table.items-in input{padding:9px 7px;font-size:15px;min-height:42px}
+table.items-in td.n{width:28px;text-align:center;color:var(--ink-soft);font-weight:700}
+.iconbtn{width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:8px;color:var(--danger);font-size:18px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;min-height:46px;border-radius:9px;border:1px solid var(--water-deep);background:var(--water-deep);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .btn.ghost{background:#fff;color:var(--water-deep)}
 .btn.quiet{background:#fff;color:var(--ink-soft);border-color:var(--line)}
 .btn.danger{background:#fff;color:var(--danger);border-color:#E4C4C1}
+.btn:disabled{opacity:.5}
 .btn.wide{width:100%}
-.btn:active{transform:translateY(1px)}
-.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.btnrow .btn{flex:1 1 44%}
-
-/* ---------- photos ---------- */
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btnrow .btn{flex:1 1 40%}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.thumb{position:relative;width:88px;height:88px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb button{position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;font-size:15px;line-height:24px;padding:0;cursor:pointer}
-
-/* ---------- signature ---------- */
-.sigwrap{border:1px dashed var(--line);border-radius:8px;background:#FCFDFD;position:relative}
-canvas#sig{width:100%;height:170px;display:block;touch-action:none;border-radius:8px}
-.sighint{position:absolute;inset-inline-start:0;inset-inline-end:0;top:50%;transform:translateY(-50%);text-align:center;color:#9AAAB0;font-size:14px;pointer-events:none}
-
-/* ---------- history list ---------- */
-.item{display:block;width:100%;text-align:right;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;margin-bottom:9px;cursor:pointer;font:inherit}
-.item .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.item .sn{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:18px;color:var(--water-deep);direction:ltr}
+.thumb{position:relative;width:84px;height:84px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;top:3px;left:3px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;cursor:pointer}
+.sigwrap{border:1px dashed var(--line);border-radius:8px;position:relative;margin-top:4px}
+.sigwrap canvas{width:100%;height:150px;display:block;touch-action:none}
+.sighint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9AAAB0;pointer-events:none}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 13px;font:inherit;font-size:14px;font-weight:600;color:var(--ink-soft);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--water-deep);border-color:var(--water-deep);color:#fff}
+.item{display:block;width:100%;text-align:right;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;margin-bottom:9px;cursor:pointer;font:inherit}
+.item .top{display:flex;justify-content:space-between;gap:10px}
+.item .sn{font-weight:800;color:var(--water-deep);direction:ltr}
 .item .dt{font-size:13px;color:var(--ink-soft)}
 .item .cust{font-weight:700;margin-top:3px}
-.item .meta{font-size:13px;color:var(--ink-soft);margin-top:2px}
-.empty{text-align:center;color:var(--ink-soft);padding:34px 18px;background:var(--paper);border:1px dashed var(--line);border-radius:var(--r);margin-top:12px}
-.empty b{display:block;color:var(--ink);margin-bottom:4px;font-size:17px}
-
-/* ---------- doc preview ---------- */
-.docview{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px}
-.docview h3{margin:0 0 2px;font-family:'Frank Ruhl Libre',serif;font-size:20px}
-.kv{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--line-soft);font-size:15px}
-.kv span:first-child{color:var(--ink-soft);min-width:118px}
-.kv span:last-child{font-weight:600}
-table.pv{width:100%;border-collapse:collapse;margin-top:10px;font-size:14.5px}
-table.pv th,table.pv td{border:1px solid var(--line);padding:6px 7px;text-align:right}
-table.pv th{background:var(--water-tint);color:var(--water-deep);font-size:13px}
-
-/* ---------- misc ---------- */
-.bar{position:fixed;inset-inline:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(6px)}
-.bar-in{max-width:760px;margin:0 auto;display:flex;gap:8px}
-.bar .btn{flex:1}
-.toast{position:fixed;inset-inline:14px;bottom:86px;z-index:80;background:var(--ink);color:#fff;padding:13px 15px;border-radius:10px;font-weight:600;box-shadow:0 6px 22px rgba(0,0,0,.22);opacity:0;transform:translateY(8px);transition:.18s;pointer-events:none}
-.toast.on{opacity:1;transform:none}
-.toast.bad{background:var(--danger)}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
-.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 13px;font:inherit;font-size:14px;font-weight:600;color:var(--ink-soft);cursor:pointer;min-height:38px}
-.chip[aria-pressed="true"]{background:var(--water-deep);border-color:var(--water-deep);color:#fff}
-.count{font-size:15px;font-weight:700;color:var(--water-deep);margin:8px 0}
-.warn{background:#FFF6E5;border:1px solid #EAD4A2;color:#6B4C00;border-radius:9px;padding:10px 12px;font-size:14px;margin:12px 0}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{nav.tabs,.bar,.noprint{display:none!important}body{background:#fff}}
+.item .meta{font-size:13px;color:var(--ink-soft)}
+.badge{display:inline-block;font-size:12px;background:var(--water-tint);color:var(--water-deep);border-radius:6px;padding:1px 7px;margin-left:6px}
+.empty{text-align:center;color:var(--ink-soft);padding:30px;background:#fff;border:1px dashed var(--line);border-radius:var(--r)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px}
+.bar .btn{width:100%}
+.toast{position:fixed;left:14px;right:14px;bottom:80px;z-index:80;background:var(--ink);color:#fff;padding:13px;border-radius:10px;font-weight:600;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}.toast.bad{background:var(--danger)}
+.count{font-weight:700;color:var(--water-deep);margin:8px 0}
+.auth{max-width:420px;margin:30px auto;padding:0 14px}
+.kv{font-size:14px}
+.part{font-weight:800;color:var(--water-deep);font-size:15px;margin:18px 2px 0}
+@media print{
+  body *{visibility:hidden}
+  #docView,#docView *{visibility:visible}
+  #docView{position:absolute;left:0;top:0;width:100%}
+  .noprint{display:none!important}
+}
+</style>
+<style id="sheetcss">
+.sheet{background:#fff;padding:14px;border:1px solid #C9D5D8;border-radius:8px;margin:0 0 14px;font-size:14px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px double #084B58;padding-bottom:8px;margin-bottom:10px}
+.org{font-size:21px;font-weight:800;color:#084B58}
+.sub{font-size:12.5px;color:#4A6068}
+.ttl{text-align:left;font-weight:700}
+.sn{font-size:20px;font-weight:800;color:#084B58;direction:ltr;text-align:left}
+.sec{font-weight:800;color:#084B58;margin:12px 0 4px;font-size:14.5px}
+table.meta{width:100%;border-collapse:collapse;margin-bottom:6px}
+table.meta td{padding:4px 2px;border-bottom:1px solid #E8EEEF}
+table.items{width:100%;border-collapse:collapse;margin-top:4px}
+table.items th,table.items td{border:1px solid #C9D5D8;padding:6px 7px;text-align:right}
+table.items th{background:#E4F0F2;color:#084B58}
+.notes{background:#F7FAFA;border-right:3px solid #0B6E7F;padding:7px 9px}
+.pics{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.pic{width:31%;border:1px solid #ccc;border-radius:6px}
+.sigrow{display:flex;justify-content:space-between;gap:16px;margin-top:10px;align-items:flex-end}
+.sigbox{text-align:center;min-width:180px}
+.sigimg{max-height:70px;display:block;margin:0 auto}
+.sigline{border-top:1px solid #0E2129;margin-top:2px;padding-top:3px;color:#4A6068;font-size:13px}
 </style>
 </head>
 <body>
@@ -162,6 +113,23 @@ table.pv th{background:var(--water-tint);color:var(--water-deep);font-size:13px}
   </div>
 </header>
 
+<!-- ============ כניסה ============ -->
+<section id="authView" class="auth" style="display:none">
+  <div class="card"><h2>כניסה למערכת</h2>
+    <div class="body">
+      <div class="f full"><label for="email">אימייל</label><input id="email" type="email" autocomplete="email" inputmode="email"></div>
+      <div class="f full"><label for="pass">סיסמה (לפחות 6 תווים)</label><input id="pass" type="password" autocomplete="current-password"></div>
+      <div class="btnrow">
+        <button class="btn" onclick="auth('in')">כניסה</button>
+        <button class="btn ghost" onclick="auth('up')">הרשמה</button>
+      </div>
+      <p class="hint">הנתונים משותפים לכל המשתמשים במערכת. כל אחד רואה את כל התעודות.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ אפליקציה ============ -->
+<div id="appView" style="display:none">
 <nav class="tabs" role="tablist">
   <button role="tab" id="tab-new" aria-selected="true" onclick="go('new')">תעודה חדשה</button>
   <button role="tab" id="tab-hist" aria-selected="false" onclick="go('hist')">היסטוריה</button>
@@ -171,277 +139,254 @@ table.pv th{background:var(--water-tint);color:var(--water-deep);font-size:13px}
 
 <div class="wrap">
 
-<!-- ============ NEW ============ -->
+<!-- חדשה -->
 <section class="view on" id="v-new">
-  <div class="card">
-    <div class="serial">
-      <div><div class="lbl">מספר תעודה</div><div class="num" id="serial">—</div></div>
-      <button class="btn quiet" style="min-height:40px;padding:8px 12px" onclick="clearDraft()">ניקוי טופס</button>
-    </div>
-  </div>
+  <div class="card"><div class="serial">
+    <div><div class="lbl">מספר תעודה</div><div class="num">ייקבע אוטומטית בשמירה</div></div>
+    <button class="btn quiet" onclick="newForm()">ניקוי</button>
+  </div></div>
 
-  <div class="card">
-    <h2>פרטי המשלוח</h2>
-    <div class="body">
-      <div class="row">
-        <div class="f req"><label for="date">תאריך</label><input type="date" id="date"></div>
-        <div class="f"><label for="time">שעת יציאה</label><input type="time" id="time"></div>
-        <div class="f req"><label for="customer">שם לקוח / אתר</label><input id="customer" list="customerlist" placeholder="למשל: מט״ש רני סוללים"></div>
-        <div class="f"><label for="mobile">נייד</label><input id="mobile" list="mobilelist" type="tel" inputmode="tel"></div>
-        <div class="f full"><label for="address">אתר הפינוי (לאן מפונה)</label><input id="address"></div>
+  <div class="card"><h2>אתר</h2><div class="body">
+    <div class="f full req"><label for="mtsh">בחר אתר</label>
+      <select id="mtsh"><option value="">בחירה</option><option>מט״ש רנ״י סוללים</option><option>מט״ש תל עדשים</option></select></div>
+  </div></div>
 
-      </div>
-    </div>
-  </div>
+  <div class="part">חלק א׳ — פרטי המשלוח</div>
+  <div class="card"><div class="body"><div class="row">
+    <div class="f"><label for="date">תאריך</label><input type="date" id="date"></div>
+    <div class="f"><label for="time">שעת יציאה</label><input type="time" id="time"></div>
+    <div class="f full req"><label for="customer">שם לקוח</label><input id="customer" list="customerlist"></div>
+  </div></div></div>
 
-  <div class="card">
-    <h2>נהג ורכב</h2>
-    <div class="body">
-      <div class="row">
-        <div class="f req"><label for="driver">שם הנהג</label><input id="driver" list="driverlist"></div>
-        <div class="f"><label for="vehicle">מס׳ רכב</label><input id="vehicle" list="vehiclelist" inputmode="numeric"></div>
-      </div>
-    </div>
-  </div>
+  <div class="part">חלק ב׳ — פרטי הביובית</div>
+  <div class="card"><h2>פרטי הנהג והרכב</h2><div class="body"><div class="row">
+    <div class="f req"><label for="driver">שם הנהג</label><input id="driver" list="driverlist"></div>
+    <div class="f"><label for="driverCompany">שם החברה (של הנהג)</label><input id="driverCompany" list="companylist"></div>
+    <div class="f"><label for="vehicle">מס׳ רכב</label><input id="vehicle" list="vehiclelist" inputmode="numeric"></div>
+    <div class="f"><label for="performedFor">מטעם מי בוצעה העבודה</label><input id="performedFor" list="performedlist"></div>
+    <div class="f full"><label for="pumpSource">סוג ומיקום מקור השאיבה</label><input id="pumpSource" list="sourcelist" placeholder="לדוגמה: ביוב עירוני – נצרת / מפעל תעשייתי – עפולה"></div>
+  </div></div></div>
 
-  <div class="card">
-    <h2>פירוט החומר</h2>
-    <div class="body">
-      <table class="items">
-        <thead><tr><th class="n">מס׳</th><th>סוג החומר</th><th style="width:74px">כמות (מ״ק)</th><th style="width:74px">מס׳ אמבטיה</th><th class="x"></th></tr></thead>
-        <tbody id="items"></tbody>
-      </table>
-      <div class="btnrow"><button class="btn ghost wide" onclick="addRow()">הוספת שורה</button></div>
-    </div>
-  </div>
+  <div class="card"><h2>פירוט החומר</h2><div class="body">
+    <table class="items-in"><thead><tr><th></th><th>סוג החומר</th><th style="width:72px">כמות (מ״ק)</th><th style="width:72px">מס׳ אמבטיה</th><th></th></tr></thead>
+    <tbody id="items"></tbody></table>
+    <div class="btnrow"><button class="btn ghost wide" onclick="addRow()">הוספת שורה</button></div>
+    <div class="f full" style="margin-top:12px"><label for="phValue">ערך PH</label><input id="phValue" inputmode="decimal"></div>
+  </div></div>
 
-  <div class="card">
-    <h2>תמונות</h2>
-    <div class="body">
-      <div class="btnrow">
-        <button class="btn ghost" onclick="camIn.click()">צילום</button>
-        <button class="btn ghost" onclick="galIn.click()">מהגלריה</button>
-      </div>
-      <input id="camIn" type="file" accept="image/*" capture="environment" multiple hidden>
-      <input id="galIn" type="file" accept="image/*" multiple hidden>
-      <div class="thumbs" id="thumbs"></div>
-      <p class="hint" id="phint">אין תמונות מצורפות.</p>
+  <div class="card"><h2>תמונות</h2><div class="body">
+    <div class="btnrow">
+      <button class="btn ghost" onclick="camIn.click()">צילום</button>
+      <button class="btn ghost" onclick="galIn.click()">מהגלריה</button>
     </div>
-  </div>
+    <input id="camIn" type="file" accept="image/*" capture="environment" multiple hidden>
+    <input id="galIn" type="file" accept="image/*" multiple hidden>
+    <div class="thumbs" id="thumbs"></div>
+  </div></div>
 
-  <div class="card">
-    <h2>אישור המזמין</h2>
-    <div class="body">
-      <div class="row">
-        <div class="f req"><label for="signerName">שם מלא</label><input id="signerName" list="signerlist"></div>
-        <div class="f"><label for="signerId">טלפון / ת״ז</label><input id="signerId" list="mobilelist" type="tel" inputmode="tel"></div>
-        <div class="f full"><label for="signerRole">תפקיד / גוף מטעם</label><input id="signerRole" placeholder="למשל: מפעיל מט״ש, קבלן, נציג התאגיד"></div>
-      </div>
-      <label>חתימה</label>
-      <div class="sigwrap"><canvas id="sig"></canvas><div class="sighint" id="sighint">חתימה באצבע בתוך המסגרת</div></div>
-      <div class="btnrow"><button class="btn quiet wide" onclick="clearSig()">ניקוי חתימה</button></div>
-      <div class="f full" style="margin-top:12px"><label for="notes">הערות</label><textarea id="notes"></textarea></div>
-    </div>
+  <div class="card"><h2>חתימת הנהג</h2><div class="body">
+    <div class="sigwrap"><canvas id="dsig"></canvas><div class="sighint" id="dsighint">חתימה באצבע או בעכבר</div></div>
+    <div class="btnrow"><button class="btn quiet wide" onclick="dPad.clear()">ניקוי חתימה</button></div>
+  </div></div>
+
+  <div class="part">חלק ג׳ — אישור קבלה — למילוי ע״י מפעיל המט״ש</div>
+  <div class="card"><div class="body"><div class="row">
+    <div class="f req"><label for="signerName">שם מלא</label><input id="signerName" list="signerlist"></div>
+    <div class="f"><label for="signerId">טלפון / ת״ז</label><input id="signerId" inputmode="tel"></div>
+    <div class="f full"><label for="signerRole">תפקיד</label><input id="signerRole"></div>
   </div>
+  <label>חתימה</label>
+  <div class="sigwrap"><canvas id="sig"></canvas><div class="sighint" id="sighint">חתימה באצבע או בעכבר</div></div>
+  <div class="btnrow"><button class="btn quiet wide" onclick="sPad.clear()">ניקוי חתימה</button></div>
+  <div class="f full" style="margin-top:12px"><label for="notes">הערות</label><textarea id="notes"></textarea></div>
+  </div></div>
 </section>
 
-<!-- ============ HISTORY ============ -->
+<!-- היסטוריה -->
 <section class="view" id="v-hist">
-  <div class="card"><div class="body" style="padding:10px 12px">
+  <div class="card"><div class="body">
+    <div class="chips" id="chips">
+      <button class="chip" data-f="all" onclick="setFilter('all')">הכול</button>
+      <button class="chip" data-f="מט״ש רנ״י סוללים" onclick="setFilter('מט״ש רנ״י סוללים')">רנ״י סוללים</button>
+      <button class="chip" data-f="מט״ש תל עדשים" onclick="setFilter('מט״ש תל עדשים')">תל עדשים</button>
+    </div>
     <input id="q" placeholder="חיפוש לפי מספר, לקוח, נהג או רכב" oninput="renderHist()">
   </div></div>
   <div id="histList"></div>
+  <div id="docView" style="display:none"></div>
 </section>
 
-<!-- ============ EXPORT ============ -->
+<!-- ריכוז -->
 <section class="view" id="v-exp">
-  <div class="card">
-    <h2>בחירת תקופה</h2>
-    <div class="body">
-      <div class="chips">
-        <button class="chip" onclick="quick(0)">החודש</button>
-        <button class="chip" onclick="quick(1)">חודש קודם</button>
-        <button class="chip" onclick="quick(2)">7 ימים</button>
-        <button class="chip" onclick="quick(3)">הכול</button>
-      </div>
-      <div class="row">
-        <div class="f"><label for="from">מתאריך</label><input type="date" id="from" onchange="renderExp()"></div>
-        <div class="f"><label for="to">עד תאריך</label><input type="date" id="to" onchange="renderExp()"></div>
-      </div>
-      <div class="count" id="expCount">—</div>
+  <div class="card"><h2>בחירת תקופה</h2><div class="body">
+    <div class="chips">
+      <button class="chip" onclick="quick(0)">החודש</button>
+      <button class="chip" onclick="quick(1)">חודש קודם</button>
+      <button class="chip" onclick="quick(2)">7 ימים</button>
+      <button class="chip" onclick="quick(3)">הכול</button>
     </div>
-  </div>
-  <div class="card">
-    <h2>שליחה מרוכזת</h2>
-    <div class="body">
-      <div class="btnrow">
-        <button class="btn wide" onclick="exportBundle()">קובץ מרוכז לכל התעודות</button>
-      </div>
-      <p class="hint">קובץ אחד עם כל התעודות והתמונות, מוכן להדפסה או לשמירה כ‑PDF. אפשר לשלוח אותו בוואטסאפ או במייל.</p>
-      <div class="btnrow" style="margin-top:12px">
-        <button class="btn ghost" onclick="exportCsv()">קובץ אקסל (CSV)</button>
-        <button class="btn ghost" onclick="shareSummary()">סיכום לוואטסאפ</button>
-      </div>
-      <div class="btnrow" style="margin-top:12px">
-        <button class="btn quiet wide" onclick="exportBackup()">גיבוי מלא של כל הנתונים</button>
-      </div>
+    <div class="row">
+      <div class="f"><label for="from">מתאריך</label><input type="date" id="from" onchange="renderExp()"></div>
+      <div class="f"><label for="to">עד תאריך</label><input type="date" id="to" onchange="renderExp()"></div>
     </div>
-  </div>
+    <div class="count" id="expCount">—</div>
+  </div></div>
+  <div class="card"><h2>שליחה</h2><div class="body">
+    <div class="btnrow"><button class="btn wide" onclick="exportBundle()">קובץ מרוכז עם כל התעודות והתמונות</button></div>
+    <p class="hint">הקובץ נפתח בדפדפן ואפשר להדפיס ממנו או לשמור כ-PDF.</p>
+    <div class="btnrow"><button class="btn ghost" onclick="exportCsv()">קובץ אקסל (CSV)</button></div>
+  </div></div>
 </section>
 
-<!-- ============ SETTINGS ============ -->
+<!-- הגדרות -->
 <section class="view" id="v-set">
-  <div class="card">
-    <h2>ברירות מחדל למכשיר</h2>
-    <div class="body">
-      <div class="row">
-        <div class="f"><label for="sDriver">שם הנהג</label><input id="sDriver"></div>
-        <div class="f"><label for="sVehicle">מס׳ רכב</label><input id="sVehicle"></div>
-      </div>
-      <div style="background:#E4F0F2;padding:11px 12px;border-radius:8px;margin-bottom:12px;font-size:14px">
-        <div style="color:#084B58;font-weight:600;margin-bottom:4px">חתימה ייחודית של המכשיר הזה:</div>
-        <div id="sDeviceId" style="font-family:monospace;font-size:16px;font-weight:700;direction:ltr;letter-spacing:1px">—</div>
-        <div style="color:#4A6068;font-size:12.5px;margin-top:4px">חתימה זו משמשת בכל מספר תעודה כדי למנוע כפילויות כשמספר אנשים עובדים במקביל.</div>
-      </div>
-      <div class="f full"><label for="sMaterials">סוגי חומר לבחירה מהירה</label>
-        <textarea id="sMaterials" placeholder="שורה לכל סוג חומר"></textarea></div>
-      <div class="btnrow"><button class="btn wide" onclick="saveSettings()">שמירת ההגדרות</button></div>
+  <div class="card"><h2>ברירות מחדל למכשיר</h2><div class="body">
+    <div class="row">
+      <div class="f"><label for="sDriver">שם הנהג</label><input id="sDriver"></div>
+      <div class="f"><label for="sCompany">שם החברה</label><input id="sCompany"></div>
+      <div class="f"><label for="sVehicle">מס׳ רכב</label><input id="sVehicle"></div>
     </div>
-  </div>
-  <div class="card">
-    <h2>נתונים</h2>
-    <div class="body">
-      <p class="hint" id="storeInfo">—</p>
-      <div class="btnrow">
-        <button class="btn quiet" onclick="restoreIn.click()">שחזור מגיבוי</button>
-        <button class="btn danger" onclick="wipe()">מחיקת כל התעודות</button>
-      </div>
-      <input id="restoreIn" type="file" accept="application/json" hidden>
-    </div>
-  </div>
+    <p class="hint">מזהה המכשיר (חלק ממספר התעודה): <b id="sDeviceId" style="direction:ltr;display:inline-block">—</b></p>
+    <div class="f full" style="margin-top:10px"><label for="sMaterials">סוגי חומר לבחירה מהירה (שורה לכל סוג)</label>
+      <textarea id="sMaterials"></textarea></div>
+    <div class="btnrow"><button class="btn wide" onclick="saveSettings()">שמירה</button></div>
+  </div></div>
+  <div class="card"><h2>חשבון</h2><div class="body">
+    <p class="kv" id="storeInfo">—</p>
+    <div class="btnrow"><button class="btn danger" onclick="logout()">יציאה מהחשבון</button></div>
+  </div></div>
 </section>
 
 </div>
 
-<div class="bar" id="bar">
-  <div class="bar-in">
-    <button class="btn ghost" onclick="saveDoc(false)">שמירה</button>
-    <button class="btn" onclick="saveDoc(true)">שמירה ושיתוף</button>
-  </div>
+<div class="bar" id="bar"><button class="btn" id="saveBtn" onclick="saveDoc()">שמירה במערכת</button></div>
 </div>
+
+<datalist id="matlist"></datalist>
+<datalist id="customerlist"></datalist>
+<datalist id="driverlist"></datalist>
+<datalist id="companylist"></datalist>
+<datalist id="vehiclelist"></datalist>
+<datalist id="performedlist"></datalist>
+<datalist id="sourcelist"></datalist>
+<datalist id="signerlist"></datalist>
 
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
-
-/* =============== storage (IndexedDB, with in-memory fallback) =============== */
-const DB_NAME='hn_delivery', STORE='docs', META='meta';
-let db=null, memMode=false, mem={docs:{},meta:{}};
-
-function openDB(){
-  return new Promise(res=>{
-    let done=false;
-    const fail=()=>{ if(!done){done=true; memMode=true; res(null);} };
-    try{
-      if(!('indexedDB' in window)) return fail();
-      const rq=indexedDB.open(DB_NAME,1);
-      rq.onupgradeneeded=()=>{
-        const d=rq.result;
-        if(!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE,{keyPath:'serial'});
-        if(!d.objectStoreNames.contains(META)) d.createObjectStore(META);
-      };
-      rq.onsuccess=()=>{ if(!done){done=true; db=rq.result; res(db);} };
-      rq.onerror=fail; rq.onblocked=fail;
-      setTimeout(fail,2500);
-    }catch(e){ fail(); }
-  });
-}
-function tx(store,mode){ return db.transaction(store,mode).objectStore(store); }
-function putDoc(d){
-  if(memMode){ mem.docs[d.serial]=d; return Promise.resolve(); }
-  return new Promise((res,rej)=>{ const r=tx(STORE,'readwrite').put(d); r.onsuccess=res; r.onerror=()=>rej(r.error); });
-}
-function allDocs(){
-  if(memMode) return Promise.resolve(Object.values(mem.docs));
-  return new Promise((res,rej)=>{ const r=tx(STORE,'readonly').getAll(); r.onsuccess=()=>res(r.result||[]); r.onerror=()=>rej(r.error); });
-}
-function delDoc(sn){
-  if(memMode){ delete mem.docs[sn]; return Promise.resolve(); }
-  return new Promise((res,rej)=>{ const r=tx(STORE,'readwrite').delete(sn); r.onsuccess=res; r.onerror=()=>rej(r.error); });
-}
-function clearDocs(){
-  if(memMode){ mem.docs={}; return Promise.resolve(); }
-  return new Promise((res,rej)=>{ const r=tx(STORE,'readwrite').clear(); r.onsuccess=res; r.onerror=()=>rej(r.error); });
-}
-function getMeta(k,dflt){
-  if(memMode) return Promise.resolve(k in mem.meta?mem.meta[k]:dflt);
-  return new Promise(res=>{ const r=tx(META,'readonly').get(k); r.onsuccess=()=>res(r.result===undefined?dflt:r.result); r.onerror=()=>res(dflt); });
-}
-function setMeta(k,v){
-  if(memMode){ mem.meta[k]=v; return Promise.resolve(); }
-  return new Promise((res,rej)=>{ const r=tx(META,'readwrite').put(v,k); r.onsuccess=res; r.onerror=()=>rej(r.error); });
-}
-
-/* =============== state =============== */
+const SB_URL='https://mhwexhfckslofctoqikn.supabase.co';
+const SB_KEY='sb_publishable_SdtcM2_nsYxpwrqBcZIMFw_ysFPQHKd';
+const BUCKET='delivery-files';
 const DEF_MATERIALS=['בוצה','מי שפכים','סחף/חול','פסולת בניין','מים מותפלים','אחר'];
-let settings={driver:'',vehicle:'',deviceId:'',materials:DEF_MATERIALS.slice()};
-let lastSerialInfo={date:'',hour:'',count:0};
-let photos=[];        // [{id,data}]
-let docsCache=[];
-let currentSerial='';
-let sigDirty=false;
+const sb=window.supabase.createClient(SB_URL,SB_KEY);
 
 const $=id=>document.getElementById(id);
-const camIn=$('camIn'), galIn=$('galIn'), restoreIn=$('restoreIn');
+const pad=(n,l=4)=>String(n).padStart(l,'0');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);};
+const nowHM=()=>{const d=new Date();return pad(d.getHours(),2)+':'+pad(d.getMinutes(),2);};
+const heDate=iso=>{if(!iso)return '';const p=iso.split('-');return p[2]+'/'+p[1]+'/'+p[0];};
+const qty=it=>parseFloat(it.qty)||0;
+const sumQty=d=>d.items.reduce((s,i)=>s+qty(i),0);
 
 function toast(msg,bad){
   const t=$('toast'); t.textContent=msg; t.className='toast on'+(bad?' bad':'');
-  clearTimeout(t._t); t._t=setTimeout(()=>t.className='toast',2600);
+  clearTimeout(t._t); t._t=setTimeout(()=>t.className='toast',2800);
 }
-function pad(n,len){return String(n).padStart(len||4,'0');}
-function todayISO(){ const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); }
-function nowHM(){ const d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
-function makeSerial(){
-  const now=new Date(),y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0'),d=String(now.getDate()).padStart(2,'0'),h=String(now.getHours()).padStart(2,'0');
-  const date=y+m+d, hour=h;
-  const last=lastSerialInfo||{date:'',hour:'',count:0};
-  let count=0;
-  if(last.date===date && last.hour===hour){ count=last.count+1; }
-  else { count=1; }
-  lastSerialInfo={date,hour,count};
-  return date+'-'+hour+'-'+settings.deviceId+'-'+pad(count,4);
-}
-function heDate(iso){ if(!iso) return ''; const p=iso.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
-function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
-/* =============== tabs =============== */
+/* ---------- הגדרות מקומיות (רק למכשיר הזה) ---------- */
+let S=JSON.parse(localStorage.getItem('dn_settings')||'{}');
+if(!S.deviceId) S.deviceId=pad(Math.floor(Math.random()*10000));
+if(!S.materials) S.materials=DEF_MATERIALS.slice();
+function saveS(){ localStorage.setItem('dn_settings',JSON.stringify(S)); }
+saveS();
+
+/* ---------- כניסה ---------- */
+let started=false, all=[], photos=[];
+
+async function boot(){
+  const {data}=await sb.auth.getSession();
+  applySession(data.session);
+  sb.auth.onAuthStateChange((_e,session)=>applySession(session));
+}
+function applySession(session){
+  const on=!!session;
+  $('authView').style.display=on?'none':'block';
+  $('appView').style.display=on?'block':'none';
+  if(on && !started){ started=true; startApp(); }
+  if(!on) started=false;
+}
+async function auth(mode){
+  const email=$('email').value.trim(), password=$('pass').value;
+  if(!email||password.length<6){ toast('צריך אימייל וסיסמה של 6 תווים לפחות',true); return; }
+  const res = mode==='up'
+    ? await sb.auth.signUp({email,password})
+    : await sb.auth.signInWithPassword({email,password});
+  if(res.error){ toast('שגיאה: '+res.error.message,true); return; }
+  if(mode==='up' && !res.data.session) toast('נשלח מייל אישור. אשר אותו ואז היכנס.');
+}
+async function logout(){ await sb.auth.signOut(); }
+
+function startApp(){
+  fillSettings();
+  newForm();
+  initPads();
+  loadAll();
+  go('new');
+}
+
+/* ---------- טעינת כל התעודות מהשרת ---------- */
+async function loadAll(){
+  const {data,error}=await sb.from('delivery_notes').select('*').order('created_at',{ascending:false}).limit(10000);
+  if(error){ toast('טעינת נתונים נכשלה: '+error.message,true); return; }
+  all=data||[];
+  buildSuggest();
+  renderHist();
+  renderExp();
+  $('storeInfo').textContent=all.length+' תעודות במערכת המשותפת';
+}
+function buildSuggest(){
+  const uniq=k=>[...new Set(all.map(d=>d[k]).filter(Boolean))].sort();
+  const fill=(id,vals)=>{ $(id).innerHTML=vals.map(v=>`<option value="${esc(v)}">`).join(''); };
+  fill('customerlist',uniq('customer')); fill('driverlist',uniq('driver'));
+  fill('companylist',uniq('driver_company')); fill('vehiclelist',uniq('vehicle'));
+  fill('performedlist',uniq('performed_for')); fill('sourcelist',uniq('pump_source'));
+  fill('signerlist',uniq('signer_name'));
+}
+
+/* ---------- טאבים ---------- */
 function go(v){
   ['new','hist','exp','set'].forEach(k=>{
     $('v-'+k).classList.toggle('on',k===v);
-    const t=$('tab-'+k); if(t) t.setAttribute('aria-selected',String(k===v));
+    $('tab-'+k).setAttribute('aria-selected',String(k===v));
   });
-  $('bar').style.display = v==='new' ? '' : 'none';
-  if(v==='hist') renderHist();
+  $('bar').style.display=v==='new'?'':'none';
+  if(v==='hist'){ closeDoc(); renderHist(); }
   if(v==='exp') renderExp();
   window.scrollTo(0,0);
 }
 
-/* =============== items table =============== */
-function addRow(material,qty,tub){
-  const tb=$('items'), tr=document.createElement('tr');
-  const opts=settings.materials.map(m=>`<option value="${esc(m)}"></option>`).join('');
+/* ---------- טופס ---------- */
+function newForm(){
+  // נשארים בין תעודה לתעודה: אתר, שם החברה, רכב, מטעם מי, מקור שאיבה, נהג
+  ['customer','phValue','notes','signerName','signerId','signerRole'].forEach(k=>$(k).value='');
+  $('date').value=todayISO(); $('time').value=nowHM();
+  $('driver').value=S.driver||''; $('driverCompany').value=S.company||'';
+  $('vehicle').value=S.vehicle||'';
+  $('items').innerHTML=''; addRow(); addRow();
+  photos=[]; renderThumbs();
+  if(dPad) dPad.clear(); if(sPad) sPad.clear();
+}
+function addRow(m='',q='',t=''){
+  const tr=document.createElement('tr');
   tr.innerHTML=`<td class="n"></td>
-    <td><input class="m" list="matlist" value="${esc(material||'')}" placeholder="סוג החומר"></td>
-    <td><input class="q" inputmode="decimal" value="${esc(qty||'')}"></td>
-    <td><input class="t" inputmode="numeric" value="${esc(tub||'')}"></td>
-    <td class="x"><button class="iconbtn" aria-label="מחיקת שורה" onclick="this.closest('tr').remove();numberRows();saveDraft()">×</button></td>`;
-  tb.appendChild(tr);
-  tr.querySelectorAll('input').forEach(i=>i.addEventListener('input',saveDraft));
-  numberRows();
-  let dl=$('matlist');
-  if(!dl){ dl=document.createElement('datalist'); dl.id='matlist'; document.body.appendChild(dl); }
-  dl.innerHTML=opts;
+    <td><input class="m" list="matlist" value="${esc(m)}"></td>
+    <td><input class="q" inputmode="decimal" value="${esc(q)}"></td>
+    <td><input class="t" inputmode="numeric" value="${esc(t)}"></td>
+    <td><button class="iconbtn" type="button" aria-label="מחיקת שורה">×</button></td>`;
+  tr.querySelector('.iconbtn').onclick=()=>{ tr.remove(); numberRows(); };
+  $('items').appendChild(tr); numberRows();
 }
 function numberRows(){ [...$('items').rows].forEach((r,i)=>r.cells[0].textContent=i+1); }
 function readItems(){
@@ -452,7 +397,7 @@ function readItems(){
   })).filter(x=>x.material||x.qty||x.tub);
 }
 
-/* =============== photos =============== */
+/* ---------- תמונות ---------- */
 function shrink(file){
   return new Promise(res=>{
     const fr=new FileReader();
@@ -460,10 +405,10 @@ function shrink(file){
       const img=new Image();
       img.onload=()=>{
         const MAX=1280; let w=img.width,h=img.height;
-        if(w>h && w>MAX){ h=Math.round(h*MAX/w); w=MAX; } else if(h>=w && h>MAX){ w=Math.round(w*MAX/h); h=MAX; }
+        if(w>h&&w>MAX){ h=Math.round(h*MAX/w); w=MAX; } else if(h>=w&&h>MAX){ w=Math.round(w*MAX/h); h=MAX; }
         const c=document.createElement('canvas'); c.width=w; c.height=h;
         c.getContext('2d').drawImage(img,0,0,w,h);
-        res(c.toDataURL('image/jpeg',0.6));
+        res(c.toDataURL('image/jpeg',0.7));
       };
       img.onerror=()=>res(null);
       img.src=fr.result;
@@ -473,250 +418,205 @@ function shrink(file){
   });
 }
 async function onPhotos(e){
-  const files=[...e.target.files];
-  for(const f of files){
-    if(photos.length>=12){ toast('אפשר לצרף עד 12 תמונות לתעודה',true); break; }
-    const d=await shrink(f);
-    if(d) photos.push({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),data:d});
+  for(const f of [...e.target.files]){
+    if(photos.length>=12){ toast('אפשר לצרף עד 12 תמונות',true); break; }
+    const d=await shrink(f); if(d) photos.push(d);
   }
-  e.target.value='';
-  renderThumbs(); saveDraft();
+  e.target.value=''; renderThumbs();
 }
-camIn.addEventListener('change',onPhotos);
-galIn.addEventListener('change',onPhotos);
+$('camIn').addEventListener('change',onPhotos);
+$('galIn').addEventListener('change',onPhotos);
 function renderThumbs(){
   const w=$('thumbs'); w.innerHTML='';
-  photos.forEach(p=>{
+  photos.forEach((src,i)=>{
     const d=document.createElement('div'); d.className='thumb';
-    d.innerHTML=`<img src="${p.data}" alt=""><button aria-label="הסרת תמונה">×</button>`;
-    d.querySelector('button').onclick=()=>{ photos=photos.filter(x=>x.id!==p.id); renderThumbs(); saveDraft(); };
+    d.innerHTML=`<img src="${src}" alt=""><button aria-label="הסרה">×</button>`;
+    d.querySelector('button').onclick=()=>{ photos.splice(i,1); renderThumbs(); };
     w.appendChild(d);
   });
-  $('phint').textContent = photos.length ? photos.length+' תמונות מצורפות' : 'אין תמונות מצורפות.';
 }
 
-/* =============== signature =============== */
-const cv=$('sig'); let ctx=null;
-function initSig(){
-  const r=cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
-  const data = sigDirty ? cv.toDataURL() : null;
-  cv.width=Math.max(1,Math.round(r.width*dpr)); cv.height=Math.max(1,Math.round(170*dpr));
-  ctx=cv.getContext('2d'); ctx.scale(dpr,dpr);
-  ctx.lineWidth=2.3; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#0E2129';
-  if(data){ const i=new Image(); i.onload=()=>ctx.drawImage(i,0,0,r.width,170); i.src=data; }
-}
-let drawing=false,lastP=null;
-function pos(e){ const r=cv.getBoundingClientRect(); const t=e.touches?e.touches[0]:e; return {x:t.clientX-r.left,y:t.clientY-r.top}; }
-function down(e){ e.preventDefault(); drawing=true; lastP=pos(e); if(!sigDirty){ sigDirty=true; $('sighint').style.display='none'; } }
-function move(e){ if(!drawing) return; e.preventDefault(); const p=pos(e); ctx.beginPath(); ctx.moveTo(lastP.x,lastP.y); ctx.lineTo(p.x,p.y); ctx.stroke(); lastP=p; }
-function up(){ if(drawing){ drawing=false; saveDraft(); } }
-cv.addEventListener('pointerdown',down); cv.addEventListener('pointermove',move);
-window.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
-function clearSig(){ ctx.clearRect(0,0,cv.width,cv.height); sigDirty=false; $('sighint').style.display=''; saveDraft(); }
-function sigData(){ return sigDirty ? cv.toDataURL('image/png') : ''; }
-function loadSig(d){
-  if(!d){ sigDirty=false; $('sighint').style.display=''; return; }
-  const i=new Image();
-  i.onload=()=>{ ctx.drawImage(i,0,0,cv.getBoundingClientRect().width,170); sigDirty=true; $('sighint').style.display='none'; };
-  i.src=d;
-}
-window.addEventListener('resize',()=>setTimeout(initSig,120));
-
-/* =============== form <-> object =============== */
-function formToObj(){
+/* ---------- חתימות (שתיים: נהג ומפעיל) ---------- */
+function makeSigPad(canvasId,hintId){
+  const cv=$(canvasId), hint=$(hintId);
+  let ctx=null, W=0, H=0, drawing=false, last=null, dirty=false;
+  function init(){
+    const r=cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+    W=r.width||300; H=150;
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.lineWidth=2.3; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#0E2129';
+  }
+  const pos=e=>{ const r=cv.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; };
+  cv.addEventListener('pointerdown',e=>{ if(!ctx) init(); e.preventDefault(); drawing=true; last=pos(e); dirty=true; hint.style.display='none'; });
+  cv.addEventListener('pointermove',e=>{ if(!drawing) return; e.preventDefault(); const p=pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; });
+  window.addEventListener('pointerup',()=>{ drawing=false; });
   return {
-    serial:currentSerial,
-    date:$('date').value, time:$('time').value,
-    customer:$('customer').value.trim(), 
-    mobile:$('mobile').value.trim(), address:$('address').value.trim(),
-    driver:$('driver').value.trim(), vehicle:$('vehicle').value.trim(),
-    items:readItems(), photos:photos.slice(),
-    signerName:$('signerName').value.trim(), signerId:$('signerId').value.trim(), signerRole:$('signerRole').value.trim(),
-    signature:sigData(), notes:$('notes').value.trim(),
-    savedAt:new Date().toISOString()
+    init,
+    clear(){ if(ctx) ctx.clearRect(0,0,W,H); dirty=false; hint.style.display=''; },
+    isDirty:()=>dirty,
+    blob:()=>new Promise(res=>cv.toBlob(res,'image/png'))
   };
 }
-function objToForm(d){
-  currentSerial=d.serial||makeSerial(); $('serial').textContent=currentSerial;
-  ['date','time','customer','mobile','address','driver','vehicle','signerName','signerId','signerRole','notes']
-    .forEach(k=>{ $(k).value=d[k]||''; });
-  $('items').innerHTML='';
-  (d.items&&d.items.length?d.items:[{}]).forEach(it=>addRow(it.material,it.qty,it.tub));
-  photos=(d.photos||[]).slice(); renderThumbs();
-  ctx.clearRect(0,0,cv.width,cv.height); sigDirty=false; $('sighint').style.display='';
-  loadSig(d.signature);
+let sPad=null, dPad=null;
+function initPads(){
+  sPad=makeSigPad('sig','sighint');
+  dPad=makeSigPad('dsig','dsighint');
+  sPad.init(); dPad.init();
 }
 
-/* =============== draft =============== */
-let draftT=null;
-function saveDraft(){ clearTimeout(draftT); draftT=setTimeout(()=>setMeta('draft',formToObj()),400); }
-document.querySelectorAll('#v-new input,#v-new select,#v-new textarea').forEach(el=>el.addEventListener('input',saveDraft));
-function clearDraft(){
-  if(!confirm('לנקות את הטופס? הנתונים שלא נשמרו יימחקו.')) return;
-  setMeta('draft',null);
-  newForm();
-  toast('הטופס נוקה');
+/* ---------- מספור: תאריך-שעה-מכשיר-מונה, לפי מה שכבר נשמר בשרת ---------- */
+function serialPrefix(){
+  const n=new Date();
+  return n.getFullYear()+pad(n.getMonth()+1,2)+pad(n.getDate(),2)+'-'+pad(n.getHours(),2)+'-'+S.deviceId+'-';
 }
-function newForm(){
-  currentSerial=makeSerial(); $('serial').textContent=currentSerial;
-  ['customer','mobile','address','signerName','signerId','signerRole','notes'].forEach(k=>$(k).value='');
-  $('date').value=todayISO(); 
-  $('time').value=nowHM();
-  $('driver').value=settings.driver||''; 
-  $('vehicle').value=settings.vehicle||'';
-  $('items').innerHTML=''; 
-  addRow(); 
-  addRow();
-  photos=[]; 
-  renderThumbs(); 
-  clearSig(); 
-  sigDirty=false; 
-  $('sighint').style.display='';
-  buildSuggestLists();
-  window.scrollTo(0,0);
+async function nextSerial(prefix){
+  const {data,error}=await sb.from('delivery_notes').select('serial').like('serial',prefix+'%');
+  if(error) throw error;
+  let max=0;
+  (data||[]).forEach(r=>{ const n=parseInt(r.serial.slice(prefix.length),10); if(n>max) max=n; });
+  return prefix+pad(max+1,4);
 }
 
-/* =============== save =============== */
-async function saveDoc(share){
-  const d=formToObj();
-  if(!d.customer){ toast('חסר שם לקוח',true); $('customer').focus(); return; }
-  if(!d.date){ toast('חסר תאריך',true); $('date').focus(); return; }
-  if(!d.driver){ toast('חסר שם נהג',true); $('driver').focus(); return; }
-  if(!d.items.length){ toast('צריך לפחות שורת חומר אחת',true); return; }
-  if(!d.signerName){ toast('חסר שם החותם',true); $('signerName').focus(); return; }
-  if(!d.signature){ toast('חסרה חתימה',true); cv.scrollIntoView({block:'center'}); return; }
+/* ---------- שמירה לשרת ---------- */
+async function upload(folder,name,blob){
+  const path=folder+'/'+name;
+  const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:blob.type||'application/octet-stream'});
+  if(error) throw error;
+  return path;
+}
+async function saveDoc(){
+  const f={
+    mtsh:$('mtsh').value, doc_date:$('date').value, doc_time:$('time').value,
+    customer:$('customer').value.trim(),
+    driver:$('driver').value.trim(), driver_company:$('driverCompany').value.trim(),
+    vehicle:$('vehicle').value.trim(), performed_for:$('performedFor').value.trim(),
+    pump_source:$('pumpSource').value.trim(), items:readItems(),
+    ph_value:$('phValue').value.trim(), notes:$('notes').value.trim(),
+    signer_name:$('signerName').value.trim(), signer_id:$('signerId').value.trim(),
+    signer_role:$('signerRole').value.trim(), device_id:S.deviceId
+  };
+  const need=(ok,msg)=>{ if(!ok){ toast(msg,true); return false; } return true; };
+  if(!need(f.mtsh,'בחר אתר')) return;
+  if(!need(f.customer,'חסר שם לקוח')) return;
+  if(!need(f.driver,'חסר שם נהג')) return;
+  if(!need(f.items.length>0,'צריך לפחות שורת חומר אחת')) return;
+  if(!need(dPad.isDirty(),'חסרה חתימת הנהג')) return;
+  if(!need(f.signer_name,'חסר שם במלוי חלק ג׳')) return;
+  if(!need(sPad.isDirty(),'חסרה חתימה בחלק ג׳')) return;
+
+  $('saveBtn').disabled=true;
   try{
-    await putDoc(d);
-    await setMeta('draft',null);
-    docsCache=await allDocs();
-    buildSuggestLists();
-    toast('תעודה '+d.serial+' נשמרה');
-    if(share) shareDoc(d);
+    const folder=crypto.randomUUID();
+    f.driver_signature_path=await upload(folder,'driver-signature.png',await dPad.blob());
+    f.signature_path=await upload(folder,'signature.png',await sPad.blob());
+    f.photo_paths=[];
+    for(let i=0;i<photos.length;i++){
+      const blob=await (await fetch(photos[i])).blob();
+      f.photo_paths.push(await upload(folder,'photo-'+(i+1)+'.jpg',blob));
+    }
+    const prefix=serialPrefix();
+    let row=null;
+    for(let a=0;a<5&&!row;a++){
+      const serial=await nextSerial(prefix);
+      const res=await sb.from('delivery_notes').insert({serial,...f}).select().single();
+      if(res.error){
+        if(res.error.code==='23505') continue; // מספר נתפס בינתיים, ננסה הבא
+        throw res.error;
+      }
+      row=res.data;
+    }
+    if(!row) throw new Error('לא נמצא מספר פנוי, נסה שוב');
+    toast('תעודה '+row.serial+' נשמרה');
+    await loadAll();
     newForm();
-  }catch(e){ toast('השמירה נכשלה: '+e.message,true); }
+  }catch(e){
+    toast('השמירה נכשלה: '+(e.message||e),true);
+  }finally{
+    $('saveBtn').disabled=false;
+  }
 }
 
-/* =============== document HTML =============== */
-function docHTML(d,standalone){
-  const rows=d.items.map((it,i)=>`<tr><td style="text-align:center">${i+1}</td><td>${esc(it.material)}</td><td>${esc(it.qty)}</td><td>${esc(it.tub)}</td></tr>`).join('');
-  const pics=(d.photos||[]).map(p=>`<img src="${p.data}" style="width:31%;margin:0 0 6px 6px;border:1px solid #ccc;border-radius:6px">`).join('');
-  const body=`
-  <div class="sheet">
-    <div class="hd">
-      <div><div class="org">תאגיד הרי נצרת</div><div class="sub">מפעלי מים וביוב בע״מ</div></div>
-      <div class="ttl">תעודת משלוח<div class="sn">${esc(d.serial)}</div></div>
-    </div>
+/* ---------- היסטוריה ---------- */
+let histFilter='all';
+function setFilter(f){ histFilter=f; renderHist(); }
+function renderHist(){
+  const q=$('q').value.trim();
+  const list=all.filter(d=>(histFilter==='all'||d.mtsh===histFilter)&&(!q||[d.serial,d.customer,d.driver,d.vehicle,d.driver_company].join(' ').includes(q)));
+  document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.f===histFilter)));
+  $('histList').innerHTML=list.length?list.map(d=>`<button class="item" data-s="${esc(d.serial)}">
+      <div class="top"><span class="sn">${esc(d.serial)}</span><span class="dt">${heDate(d.doc_date)} ${esc(d.doc_time||'')}</span></div>
+      <div class="cust">${esc(d.customer)}<span class="badge">${esc(d.mtsh)}</span></div>
+      <div class="meta">${esc(d.driver)}${d.driver_company?' · '+esc(d.driver_company):''}${d.vehicle?' · רכב '+esc(d.vehicle):''} · ${d.items.length} שורות</div>
+    </button>`).join(''):'<div class="empty">אין תעודות להצגה</div>';
+}
+$('histList').addEventListener('click',e=>{ const b=e.target.closest('[data-s]'); if(b) openDoc(b.dataset.s); });
+
+async function signed(path){
+  if(!path) return '';
+  const {data}=await sb.storage.from(BUCKET).createSignedUrl(path,3600);
+  return data?data.signedUrl:'';
+}
+async function openDoc(serial){
+  const d=all.find(x=>x.serial===serial); if(!d) return;
+  $('histList').style.display='none';
+  $('docView').style.display='block';
+  $('docView').innerHTML='<p class="hint">טוען...</p>';
+  const media={
+    sig: await signed(d.signature_path),
+    dsig: await signed(d.driver_signature_path),
+    pics: await Promise.all((d.photo_paths||[]).map(signed))
+  };
+  $('docView').innerHTML=`<div class="btnrow noprint">
+      <button class="btn quiet" onclick="closeDoc()">חזרה</button>
+      <button class="btn" onclick="window.print()">הדפסה / PDF</button></div>`+docHTML(d,media);
+}
+function closeDoc(){
+  $('docView').style.display='none'; $('docView').innerHTML='';
+  $('histList').style.display='block';
+}
+function docHTML(d,media){
+  media=media||{};
+  const rows=d.items.map((it,i)=>`<tr><td>${i+1}</td><td>${esc(it.material)}</td><td>${esc(it.qty)}</td><td>${esc(it.tub)}</td></tr>`).join('');
+  const pics=(media.pics||[]).filter(Boolean).map(u=>`<img src="${u}" class="pic" alt="">`).join('');
+  return `<div class="sheet">
+    <div class="hd"><div><div class="org">תאגיד הרי נצרת</div><div class="sub">מפעלי מים וביוב בע״מ</div></div>
+      <div class="ttl">תעודת משלוח<div class="sn">${esc(d.serial)}</div><div>${esc(d.mtsh)}</div></div></div>
+
+    <div class="sec">חלק א׳ — פרטי המשלוח</div>
     <table class="meta">
-      <tr><td><b>תאריך:</b> ${heDate(d.date)}</td><td><b>שעת יציאה:</b> ${esc(d.time)}</td></tr>
-      <tr><td><b>שם לקוח:</b> ${esc(d.customer)}</td><td><b>נייד:</b> ${esc(d.mobile)}</td></tr>
-      <tr><td colspan="2"><b>אתר הפינוי:</b> ${esc(d.address)}</td></tr>
-      <tr><td><b>שם הנהג:</b> ${esc(d.driver)}</td><td><b>מס׳ רכב:</b> ${esc(d.vehicle)}</td></tr>
+      <tr><td><b>תאריך:</b> ${heDate(d.doc_date)}</td><td><b>שעת יציאה:</b> ${esc(d.doc_time)}</td></tr>
+      <tr><td colspan="2"><b>שם לקוח:</b> ${esc(d.customer)}</td></tr>
     </table>
-    <table class="items">
-      <tr><th style="width:34px">מס״ד</th><th>סוג החומר</th><th style="width:90px">כמות (מ״ק)</th><th style="width:90px">מס׳ אמבטיה</th></tr>
-      ${rows}
+
+    <div class="sec">חלק ב׳ — פרטי הביובית</div>
+    <table class="meta">
+      <tr><td><b>שם הנהג:</b> ${esc(d.driver)}</td><td><b>שם החברה:</b> ${esc(d.driver_company)}</td></tr>
+      <tr><td><b>מס׳ רכב:</b> ${esc(d.vehicle)}</td><td><b>מטעם מי בוצעה העבודה:</b> ${esc(d.performed_for)}</td></tr>
+      <tr><td colspan="2"><b>סוג ומיקום מקור השאיבה:</b> ${esc(d.pump_source)}</td></tr>
     </table>
-    ${d.notes?`<p class="notes"><b>הערות:</b> ${esc(d.notes)}</p>`:''}
+    <table class="items"><tr><th>מס״ד</th><th>סוג החומר</th><th>כמות (מ״ק)</th><th>מס׳ אמבטיה</th></tr>${rows}</table>
+    <p><b>ערך PH:</b> ${esc(d.ph_value)}</p>
     ${pics?`<div class="pics">${pics}</div>`:''}
-    <div class="sig">
+    <div class="sigrow">
+      <div></div>
+      <div class="sigbox">${media.dsig?`<img src="${media.dsig}" class="sigimg" alt="חתימת הנהג">`:''}<div class="sigline">חתימת הנהג</div></div>
+    </div>
+
+    <div class="sec">חלק ג׳ — אישור קבלה — למילוי ע״י מפעיל המט״ש</div>
+    <div class="sigrow">
       <div>
-        <div><b>שם החותם:</b> ${esc(d.signerName)}</div>
-        <div><b>ת״ז / טלפון:</b> ${esc(d.signerId)}</div>
-        <div><b>תפקיד:</b> ${esc(d.signerRole)}</div>
+        <div><b>שם:</b> ${esc(d.signer_name)}</div>
+        <div><b>טלפון / ת״ז:</b> ${esc(d.signer_id)}</div>
+        <div><b>תפקיד:</b> ${esc(d.signer_role)}</div>
+        ${d.notes?`<p class="notes"><b>הערות:</b> ${esc(d.notes)}</p>`:''}
       </div>
-      <div class="sigbox">${d.signature?`<img src="${d.signature}" alt="חתימה">`:''}<div class="sigline">חתימה</div></div>
+      <div class="sigbox">${media.sig?`<img src="${media.sig}" class="sigimg" alt="חתימה">`:''}<div class="sigline">חתימה</div></div>
     </div>
   </div>`;
-  if(!standalone) return body;
-  return `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>תעודת משלוח ${esc(d.serial)}</title>${sheetCSS()}</head><body>${body}</body></html>`;
-}
-function sheetCSS(){
-  return `<style>
-  body{font-family:'Assistant',Arial,sans-serif;color:#0E2129;margin:0;padding:14px;background:#EEF2F3}
-  .sheet{background:#fff;max-width:760px;margin:0 auto 16px;padding:18px;border:1px solid #C9D5D8;border-radius:8px}
-  .hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px double #084B58;padding-bottom:8px;margin-bottom:12px}
-  .org{font-size:23px;font-weight:800;color:#084B58}
-  .sub{font-size:13px;color:#4A6068}
-  .ttl{text-align:left;font-weight:700;font-size:15px}
-  .sn{font-size:24px;font-weight:800;color:#084B58;direction:ltr;text-align:left}
-  table.meta{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}
-  table.meta td{padding:4px 2px;border-bottom:1px solid #E8EEEF}
-  table.items{width:100%;border-collapse:collapse;font-size:14px}
-  table.items th,table.items td{border:1px solid #C9D5D8;padding:6px 7px;text-align:right}
-  table.items th{background:#E4F0F2;color:#084B58}
-  .notes{font-size:14px;background:#F7FAFA;border-right:3px solid #0B6E7F;padding:7px 9px;margin:10px 0}
-  .pics{margin-top:10px}
-  .sig{display:flex;justify-content:space-between;gap:16px;margin-top:16px;font-size:14px;align-items:flex-end}
-  .sigbox{text-align:center;min-width:190px}
-  .sigbox img{max-height:74px;display:block;margin:0 auto}
-  .sigline{border-top:1px solid #0E2129;margin-top:2px;padding-top:3px;color:#4A6068;font-size:13px}
-  @media print{body{background:#fff;padding:0}.sheet{border:0;margin:0;page-break-after:always}}
-  </style>`;
 }
 
-/* =============== download / share =============== */
-function download(name,content,type){
-  try{
-    const blob=new Blob([content],{type:type||'text/html;charset=utf-8'});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a'); a.href=url; a.download=name;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),4000);
-    return true;
-  }catch(e){ toast('לא ניתן ליצור קובץ במכשיר הזה',true); return false; }
-}
-async function shareFile(name,content,type,text){
-  const file=new File([content],name,{type:type||'text/html'});
-  if(navigator.canShare && navigator.canShare({files:[file]})){
-    try{ await navigator.share({files:[file],title:name,text:text||name}); return true; }catch(e){ if(e.name==='AbortError') return true; }
-  }
-  return download(name,content,type);
-}
-function shareDoc(d){
-  shareFile('תעודת משלוח '+d.serial+'.html', docHTML(d,true), 'text/html', 'תעודת משלוח '+d.serial);
-}
-
-/* =============== history =============== */
-async function renderHist(){
-  docsCache=await allDocs();
-  const q=($('q').value||'').trim();
-  const list=docsCache
-    .filter(d=>!q || [d.serial,d.customer,d.driver,d.vehicle].join(' ').includes(q))
-    .sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
-  const box=$('histList');
-  if(!list.length){ box.innerHTML='<div class="empty"><b>אין תעודות שמורות</b>כל תעודה שתישמר תופיע כאן ותישאר זמינה במכשיר גם בלי רשת.</div>'; return; }
-  box.innerHTML=list.map(d=>`<button class="item" onclick="openDoc('${esc(d.serial)}')">
-    <div class="top"><span class="sn">${esc(d.serial)}</span><span class="dt">${heDate(d.date)} ${esc(d.time)}</span></div>
-    <div class="cust">${esc(d.customer)}</div>
-    <div class="meta">${esc(d.driver)}${d.vehicle?' · רכב '+esc(d.vehicle):''} · ${d.items.length} שורות${d.photos&&d.photos.length?' · '+d.photos.length+' תמונות':''}</div>
-  </button>`).join('');
-}
-function openDoc(sn){
-  const d=docsCache.find(x=>x.serial===sn); if(!d) return;
-  $('histList').innerHTML=`
-    <div class="btnrow noprint" style="margin:10px 0">
-      <button class="btn quiet" onclick="renderHist()">חזרה</button>
-      <button class="btn ghost" onclick="editDoc('${esc(sn)}')">עריכה</button>
-      <button class="btn" onclick="shareOne('${esc(sn)}')">שיתוף</button>
-      <button class="btn danger" onclick="removeDoc('${esc(sn)}')">מחיקה</button>
-    </div>
-    <div class="docview">${docHTML(d,false)}</div>`;
-  $('histList').querySelector('.docview').insertAdjacentHTML('afterbegin','');
-  window.scrollTo(0,0);
-}
-function shareOne(sn){ const d=docsCache.find(x=>x.serial===sn); if(d) shareDoc(d); }
-function editDoc(sn){
-  const d=docsCache.find(x=>x.serial===sn); if(!d) return;
-  objToForm(d); go('new'); toast('עריכת תעודה '+sn);
-}
-async function removeDoc(sn){
-  if(!confirm('למחוק את תעודה '+sn+'? הפעולה אינה הפיכה.')) return;
-  await delDoc(sn); docsCache=await allDocs(); renderHist(); toast('התעודה נמחקה');
-}
-
-/* =============== export =============== */
+/* ---------- ריכוז וייצוא ---------- */
 function quick(k){
   const now=new Date(), z=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
   let f,t;
@@ -724,163 +624,79 @@ function quick(k){
   else if(k===1){ f=new Date(now.getFullYear(),now.getMonth()-1,1); t=new Date(now.getFullYear(),now.getMonth(),0); }
   else if(k===2){ f=new Date(now.getTime()-6*864e5); t=now; }
   else { f=new Date(2000,0,1); t=new Date(now.getFullYear()+5,0,1); }
-  const fromVal=z(f), toVal=z(t);
-  $('from').value=fromVal; 
-  $('to').value=toVal;
-  document.querySelectorAll('#v-exp .chip').forEach((c,i)=>c.setAttribute('aria-pressed',String(i===k)));
-  setTimeout(()=>renderExp(),50);
+  $('from').value=z(f); $('to').value=z(t);
+  renderExp();
 }
-async function inRange(){
-  docsCache=await allDocs();
-  let f=$('from').value,t=$('to').value;
-  // Ensure dates are set - if empty, use extreme dates
-  if(!f) f='1900-01-01';
-  if(!t) t='2099-12-31';
-  return docsCache.filter(d=>(d.date&&d.date>=f&&d.date<=t)||!d.date).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+function rangeRows(){
+  const f=$('from').value||'0000-01-01', t=$('to').value||'9999-12-31';
+  return all.filter(d=>d.doc_date>=f&&d.doc_date<=t)
+    .sort((a,b)=>(a.doc_date+a.doc_time).localeCompare(b.doc_date+b.doc_time));
 }
-async function renderExp(){
-  const l=await inRange();
-  console.log('inRange returned',l.length,'documents');
-  const q=l.reduce((s,d)=>s+d.items.reduce((x,i)=>x+(parseFloat(i.qty)||0),0),0);
-  $('expCount').textContent = l.length ? l.length+' תעודות בתקופה · סה״כ '+(Math.round(q*100)/100)+' מ״ק' : 'אין תעודות בתקופה שנבחרה';
+function renderExp(){
+  const l=rangeRows();
+  $('expCount').textContent=l.length?l.length+' תעודות · סה״כ '+(Math.round(l.reduce((s,d)=>s+sumQty(d),0)*100)/100)+' מ״ק':'אין תעודות בתקופה שנבחרה';
+}
+async function dataUrl(path){
+  if(!path) return '';
+  const {data,error}=await sb.storage.from(BUCKET).download(path);
+  if(error||!data) return '';
+  return new Promise(res=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(data); });
 }
 async function exportBundle(){
-  const l=await inRange();
-  console.log('exportBundle: exporting',l.length,'documents');
+  const l=rangeRows();
   if(!l.length){ toast('אין תעודות בתקופה שנבחרה',true); return; }
-  const total=l.reduce((s,d)=>s+d.items.reduce((x,i)=>x+(parseFloat(i.qty)||0),0),0);
-  const cover=`<div class="sheet"><div class="hd"><div><div class="org">תאגיד הרי נצרת</div><div class="sub">מפעלי מים וביוב בע״מ</div></div>
-    <div class="ttl">ריכוז תעודות משלוח</div></div>
-    <table class="meta"><tr><td><b>תקופה:</b> ${heDate($('from').value)} — ${heDate($('to').value)}</td><td><b>מספר תעודות:</b> ${l.length}</td></tr>
-    <tr><td><b>סה״כ כמות:</b> ${Math.round(total*100)/100} מ״ק</td><td><b>הופק בתאריך:</b> ${heDate(todayISO())}</td></tr></table>
-    <table class="items"><tr><th>מס׳ תעודה</th><th>תאריך</th><th>לקוח</th><th>נהג</th><th>רכב</th><th>כמות</th></tr>
-    ${l.map(d=>`<tr><td>${esc(d.serial)}</td><td>${heDate(d.date)}</td><td>${esc(d.customer)}</td><td>${esc(d.driver)}</td><td>${esc(d.vehicle)}</td><td>${d.items.reduce((x,i)=>x+(parseFloat(i.qty)||0),0)}</td></tr>`).join('')}
-    </table></div>`;
-  const html=`<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>ריכוז תעודות משלוח</title>${sheetCSS()}</head><body>${cover}${l.map(d=>docHTML(d,false)).join('')}</body></html>`;
-  const name='ריכוז תעודות '+$('from').value+' עד '+$('to').value+'.html';
-  shareFile(name,html,'text/html','ריכוז תעודות משלוח — '+l.length+' תעודות');
-  toast(l.length+' תעודות נשלחו');
+  toast('מכין את הקובץ...');
+  const parts=[];
+  for(const d of l){
+    const media={
+      sig: await dataUrl(d.signature_path),
+      dsig: await dataUrl(d.driver_signature_path),
+      pics: []
+    };
+    for(const p of (d.photo_paths||[])) media.pics.push(await dataUrl(p));
+    parts.push(docHTML(d,media));
+  }
+  const html=`<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>ריכוז תעודות משלוח</title><style>${$('sheetcss').textContent}</style></head><body style="font-family:Arial,sans-serif;padding:14px">${parts.join('')}</body></html>`;
+  shareFile(`ריכוז תעודות ${$('from').value||''} ${$('to').value||''}.html`,html,'text/html');
 }
-async function exportCsv(){
-  const l=await inRange();
-  console.log('exportCsv: exporting',l.length,'documents');
+function exportCsv(){
+  const l=rangeRows();
   if(!l.length){ toast('אין תעודות בתקופה שנבחרה',true); return; }
-  const head=['מספר תעודה','תאריך','שעת יציאה','שם לקוח','נייד','אתר הפינוי','שם הנהג','מס׳ רכב','מס״ד','סוג החומר','כמות (מ״ק)','מס׳ אמבטיה','אישור המזמין','ת״ז/טלפון','תפקיד','הערות','מספר תמונות'];
+  const head=['מספר תעודה','אתר','תאריך','שעה','שם לקוח','שם הנהג','שם החברה','מס׳ רכב','מטעם מי בוצעה העבודה','סוג ומיקום מקור השאיבה','מס״ד','סוג החומר','כמות (מ״ק)','מס׳ אמבטיה','ערך PH','אישור מפעיל — שם','אישור מפעיל — טלפון / ת״ז','אישור מפעיל — תפקיד','הערות'];
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
   const lines=[head.map(q).join(',')];
-  l.forEach(d=>d.items.forEach((it,i)=>lines.push([d.serial,heDate(d.date),d.time,d.customer,d.mobile,d.address,d.driver,d.vehicle,i+1,it.material,it.qty,it.tub,d.signerName,d.signerId,d.signerRole,d.notes,(d.photos||[]).length].map(q).join(','))));
-  shareFile('תעודות משלוח '+$('from').value+' עד '+$('to').value+'.csv','\uFEFF'+lines.join('\r\n'),'text/csv','ריכוז תעודות משלוח');
-  toast(l.length+' תעודות נשלחו (CSV)');
+  l.forEach(d=>{
+    const common=[d.serial,d.mtsh,heDate(d.doc_date),d.doc_time,d.customer,d.driver,d.driver_company,d.vehicle,d.performed_for,d.pump_source];
+    const tail=[d.ph_value,d.signer_name,d.signer_id,d.signer_role,d.notes];
+    d.items.forEach((it,i)=>lines.push([...common,i+1,it.material,it.qty,it.tub,...tail].map(q).join(',')));
+  });
+  shareFile(`תעודות משלוח ${$('from').value||''} ${$('to').value||''}.csv`,'﻿'+lines.join('\r\n'),'text/csv');
 }
-async function shareSummary(){
-  const l=await inRange();
-  if(!l.length){ toast('אין תעודות בתקופה שנבחרה',true); return; }
-  const total=l.reduce((s,d)=>s+d.items.reduce((x,i)=>x+(parseFloat(i.qty)||0),0),0);
-  const txt='ריכוז תעודות משלוח — תאגיד הרי נצרת\n'+heDate($('from').value)+' עד '+heDate($('to').value)+'\n'+
-    l.length+' תעודות, סה״כ '+(Math.round(total*100)/100)+' מ״ק\n\n'+
-    l.map(d=>d.serial+' | '+heDate(d.date)+' | '+d.customer+' | '+d.items.reduce((x,i)=>x+(parseFloat(i.qty)||0),0)+' מ״ק').join('\n');
-  if(navigator.share){ try{ await navigator.share({text:txt,title:'ריכוז תעודות משלוח'}); return; }catch(e){ if(e.name==='AbortError') return; } }
-  try{ await navigator.clipboard.writeText(txt); toast('הסיכום הועתק'); }
-  catch(e){ window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank'); }
-}
-async function exportBackup(){
-  const docs=await allDocs();
-  download('גיבוי תעודות משלוח '+todayISO()+'.json',JSON.stringify({v:1,settings,docs},null,1),'application/json');
-}
-restoreIn.addEventListener('change',async e=>{
-  const f=e.target.files[0]; if(!f) return;
+function shareFile(name,content,type){
   try{
-    const j=JSON.parse(await f.text());
-    if(!j.docs) throw new Error('קובץ לא מתאים');
-    for(const d of j.docs) await putDoc(d);
-    if(j.settings){ settings=Object.assign(settings,j.settings); await setMeta('settings',settings); fillSettings(); }
-    docsCache=await allDocs(); toast(j.docs.length+' תעודות שוחזרו');
-  }catch(err){ toast('השחזור נכשל: '+err.message,true); }
-  e.target.value='';
-});
-async function wipe(){
-  if(!confirm('למחוק את כל התעודות מהמכשיר? מומלץ להוציא גיבוי לפני.')) return;
-  if(!confirm('בטוח? אי אפשר לשחזר בלי קובץ גיבוי.')) return;
-  await clearDocs(); docsCache=[]; renderHist(); toast('כל התעודות נמחקו');
+    const blob=new Blob([content],{type});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download=name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+  }catch(e){ toast('לא ניתן ליצור קובץ במכשיר הזה',true); }
 }
 
-/* =============== settings =============== */
+/* ---------- הגדרות ---------- */
 function fillSettings(){
-  $('sDriver').value=settings.driver||''; 
-  $('sVehicle').value=settings.vehicle||'';
-  $('sMaterials').value=(settings.materials||DEF_MATERIALS).join('\n');
-  $('sDeviceId').textContent=settings.deviceId || '(לא הגדר עדיין)';
+  $('sDriver').value=S.driver||''; $('sCompany').value=S.company||''; $('sVehicle').value=S.vehicle||'';
+  $('sMaterials').value=S.materials.join('\n');
+  $('sDeviceId').textContent=S.deviceId;
+  $('matlist').innerHTML=S.materials.map(x=>`<option value="${esc(x)}">`).join('');
 }
-async function saveSettings(){
-  settings.driver=$('sDriver').value.trim();
-  settings.vehicle=$('sVehicle').value.trim();
-  settings.materials=$('sMaterials').value.split('\n').map(s=>s.trim()).filter(Boolean);
-  if(!settings.materials.length) settings.materials=DEF_MATERIALS.slice();
-  await setMeta('settings',settings);
-  if(!$('driver').value) $('driver').value=settings.driver;
-  if(!$('vehicle').value) $('vehicle').value=settings.vehicle;
-  toast('ההגדרות נשמרו');
+function saveSettings(){
+  S.driver=$('sDriver').value.trim(); S.company=$('sCompany').value.trim(); S.vehicle=$('sVehicle').value.trim();
+  S.materials=$('sMaterials').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(!S.materials.length) S.materials=DEF_MATERIALS.slice();
+  saveS(); fillSettings(); toast('ההגדרות נשמרו');
 }
 
-/* =============== smart autofill =============== */
-function buildSuggestLists(){
-  const unique=(arr)=>[...new Set(arr)].filter(x=>x).sort();
-  const customers=unique(docsCache.map(d=>d.customer));
-  const drivers=unique(docsCache.map(d=>d.driver));
-  const vehicles=unique(docsCache.map(d=>d.vehicle));
-  const mobiles=unique(docsCache.map(d=>d.mobile));
-  const signers=unique(docsCache.map(d=>d.signerName));
-  
-  const html=(opts)=>opts.map(v=>`<option value="${esc(v)}"></option>`).join('');
-  
-  let dl=$('customerlist'); if(!dl){ dl=document.createElement('datalist'); dl.id='customerlist'; document.body.appendChild(dl); }
-  dl.innerHTML=html(customers);
-  
-  dl=$('driverlist'); if(!dl){ dl=document.createElement('datalist'); dl.id='driverlist'; document.body.appendChild(dl); }
-  dl.innerHTML=html(drivers);
-  
-  dl=$('vehiclelist'); if(!dl){ dl=document.createElement('datalist'); dl.id='vehiclelist'; document.body.appendChild(dl); }
-  dl.innerHTML=html(vehicles);
-  
-  dl=$('mobilelist'); if(!dl){ dl=document.createElement('datalist'); dl.id='mobilelist'; document.body.appendChild(dl); }
-  dl.innerHTML=html(mobiles);
-  
-  dl=$('signerlist'); if(!dl){ dl=document.createElement('datalist'); dl.id='signerlist'; document.body.appendChild(dl); }
-  dl.innerHTML=html(signers);
-}
-
-/* =============== boot =============== */
-(async function boot(){
-  await openDB();
-  settings=Object.assign(settings,await getMeta('settings',{}));
-  
-  // Generate deviceId on first load
-  if(!settings.deviceId){
-    settings.deviceId=pad(Math.floor(Math.random()*10000),4);
-    await setMeta('settings',settings);
-  }
-  
-  docsCache=await allDocs();
-  fillSettings();
-  initSig();
-  const draft=await getMeta('draft',null);
-  if(draft && (draft.customer||draft.items&&draft.items.length>1)){
-    objToForm(draft);
-    if(!draft.date) $('date').value=todayISO();
-    toast('הטופס האחרון שוחזר');
-  } else { newForm(); }
-  buildSuggestLists();
-  quick(0);
-  $('storeInfo').textContent = memMode
-    ? 'שמירה מקומית אינה זמינה בדפדפן הזה — הנתונים יימחקו בסגירת הדף. יש לפתוח את הקובץ מכתובת אינטרנט רגילה.'
-    : (docsCache.length+' תעודות שמורות במכשיר. הנתונים נשמרים מקומית בדפדפן ולא נשלחים לשום שרת.');
-  if(memMode){
-    const w=document.createElement('div'); w.className='warn';
-    w.textContent='הדף פועל במצב תצוגה בלבד: השמירה במכשיר לא זמינה כאן. אחרי העלאה לאתר, השמירה תעבוד כרגיל.';
-    $('v-new').prepend(w);
-  }
-})();
+boot();
 </script>
 </body>
 </html>
