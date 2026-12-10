@@ -281,25 +281,6 @@ table.items th{background:#E4F0F2;color:#084B58}
     <div class="btnrow"><button class="btn wide" onclick="saveProfile()">שמירת הפרטים</button></div>
   </div></div>
 
-  <div class="card"><h2>רשימות קבועות (מוצעות בחלק ב׳)</h2><div class="body">
-    <p class="hint">הערכים נשמרים אוטומטית כשמשתמשים בהם בתעודה. כאן אפשר לראות ולהסיר פריטים.</p>
-    <label style="margin-top:10px">נהגים</label>
-    <div class="taglist" id="lst-driver"></div>
-    <div class="addrow"><input id="new-driver" placeholder="הוסף נהג"><button class="btn ghost" onclick="addLookup('driver','new-driver')">הוספה</button></div>
-
-    <label style="margin-top:10px">חברות נהג</label>
-    <div class="taglist" id="lst-company"></div>
-    <div class="addrow"><input id="new-company" placeholder="הוסף חברה"><button class="btn ghost" onclick="addLookup('company','new-company')">הוספה</button></div>
-
-    <label style="margin-top:10px">מספרי רכב</label>
-    <div class="taglist" id="lst-vehicle"></div>
-    <div class="addrow"><input id="new-vehicle" placeholder="הוסף רכב"><button class="btn ghost" onclick="addLookup('vehicle','new-vehicle')">הוספה</button></div>
-
-    <label style="margin-top:10px">מזמיני עבודה (מטעם מי בוצעה העבודה)</label>
-    <div class="taglist" id="lst-performed"></div>
-    <div class="addrow"><input id="new-performed" placeholder="הוסף מזמין"><button class="btn ghost" onclick="addLookup('performed_for','new-performed')">הוספה</button></div>
-  </div></div>
-
   <div class="card"><h2>סוגי חומר</h2><div class="body">
     <div class="f full"><label for="sMaterials">שורה לכל סוג חומר</label>
       <textarea id="sMaterials"></textarea></div>
@@ -455,33 +436,12 @@ async function loadLookups(){
   if(error){ toast('טעינת הרשימות נכשלה: '+error.message,true); return; }
   LK={driver:[],company:[],vehicle:[],performed_for:[]};
   (data||[]).forEach(r=>{ if(LK[r.kind]) LK[r.kind].push(r); });
-  fillLists(); renderLists();
+  fillLists();
 }
 function fillLists(){
   const f=(id,arr)=>{ $(id).innerHTML=arr.map(r=>`<option value="${esc(r.value)}">`).join(''); };
   f('driverlist',LK.driver); f('companylist',LK.company);
   f('vehiclelist',LK.vehicle); f('performedlist',LK.performed_for);
-}
-function renderLists(){
-  const box=(kind,elId)=>{
-    $(elId).innerHTML=LK[kind].map(r=>`<span class="tag">${esc(r.value)}<button type="button" onclick="removeLookup('${r.id}')" aria-label="הסרה">×</button></span>`).join('')
-      ||'<span class="hint">אין פריטים עדיין</span>';
-  };
-  box('driver','lst-driver'); box('company','lst-company');
-  box('vehicle','lst-vehicle'); box('performed_for','lst-performed');
-}
-async function addLookup(kind,inputId){
-  const v=$(inputId).value.trim();
-  if(!v){ toast('הקלד ערך להוספה',true); return; }
-  const {error}=await sb.from('lookups').upsert({kind,value:v},{onConflict:'kind,value',ignoreDuplicates:true});
-  if(error){ toast('הוספה נכשלה: '+error.message,true); return; }
-  $(inputId).value=''; await loadLookups();
-}
-async function removeLookup(id){
-  if(!confirm('להסיר את הפריט מהרשימה?')) return;
-  const {error}=await sb.from('lookups').delete().eq('id',id);
-  if(error){ toast('הסרה נכשלה: '+error.message,true); return; }
-  await loadLookups();
 }
 
 /* ---------- טעינת כל התעודות מהשרת ---------- */
@@ -498,7 +458,7 @@ async function loadAll(){
 function buildSuggest(){
   const uniq=k=>[...new Set(all.map(d=>d[k]).filter(Boolean))].sort();
   const fill=(id,vals)=>{ $(id).innerHTML=vals.map(v=>`<option value="${esc(v)}">`).join(''); };
-  fill('customerlist',uniq('customer')); fill('sourcelist',uniq('pump_source'));
+  fill('customerlist',uniq('customer')); fill('sourcelist',uniq('pump_source')); fill('signerlist',uniq('signer_name'));
 }
 
 /* ---------- טאבים ---------- */

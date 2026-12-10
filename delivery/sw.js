@@ -1,6 +1,6 @@
 // Service worker: keeps the app shell available offline.
 // Data (Supabase API) is never cached here; saving still needs a connection.
-const CACHE = 'dn-shell-v3';
+const CACHE = 'dn-shell-v4';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
